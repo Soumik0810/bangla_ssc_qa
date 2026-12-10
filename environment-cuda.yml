@@ -1,0 +1,24 @@
+# Bangla-English QA Lab: NVIDIA GPU environment for Linux and Windows (x86-64).
+# Create:  conda env create -f conda/environment-cuda.yml
+# Needs an NVIDIA driver that supports CUDA 12.6. The CUDA runtime ships inside the
+# PyTorch wheel; no system CUDA toolkit and no conda cudatoolkit package are required.
+name: bnqa
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - nodejs=22
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu126
+    - torch==2.8.0+cu126
+    - transformers==4.56.2
+    - peft==0.17.1
+    - accelerate==1.10.1
+    - safetensors==0.6.2
+    - sentencepiece==0.2.1
+    - openpyxl==3.1.5
+    - numpy==2.2.6
+    - sentence-transformers==5.1.1
+    - bitsandbytes==0.47.0

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangla-English QA Lab</title><link rel="stylesheet" href="/style.css"><script src="/vendor/katex/katex.min.js" defer></script><script src="/render.js" defer></script><script src="/app.js" defer></script></head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">অ/A</span><div><strong>Bangla-English QA Lab</strong><span id="status" class="status">Connecting to the local backend…</span></div></div>
+  <button id="theme" class="ghost" type="button">Dark theme</button>
+</header>
+<main>
+  <div id="notice" role="status" aria-live="polite"></div>
+
+  <section class="context" aria-label="Active experiment">
+    <label>Dataset<select id="dataset"></select></label>
+    <label>RAG index<select id="index"></select></label>
+    <label>Device<select id="device"><option value="auto">Auto (GPU if available)</option><option value="cpu">CPU</option><option value="cuda">CUDA GPU</option></select></label>
+    <label>Weights<select id="quantization"><option value="none">Native precision</option><option value="4bit">4-bit (QLoRA, CUDA only)</option></select></label>
+  </section>
+
+  <nav class="steps" role="tablist">
+    <button role="tab" data-tab="data" class="selected"><b>1</b> Data</button>
+    <button role="tab" data-tab="train"><b>2</b> Train</button>
+    <button role="tab" data-tab="ask"><b>3</b> Ask</button>
+    <button role="tab" data-tab="bench"><b>4</b> Benchmark</button>
+  </nav>
+
+  <!-- 1 DATA -->
+  <section id="tab-data" class="tab">
+    <div class="cols">
+      <article class="panel">
+        <h2>Import your question–answer file</h2>
+        <p>XLSX, JSON, JSONL, CSV or TSV, with any column names: questions, solutions, final answers, sources and image names are recognised automatically (English or Bangla headers, chat and instruction formats too). Rows from the same exam or chapter stay in the same split, so test questions never leak into training.</p>
+        <label>File<input type="file" id="file" accept=".xlsx,.json,.jsonl,.csv,.tsv,.txt"></label>
+        <div class="three"><label>Sheet (XLSX, optional)<input id="sheet" placeholder="First sheet"></label><label>Split seed<input type="number" id="splitSeed" value="42" min="0"></label>
+          <label>LaTeX in the data<select id="latex"><option value="keep">Keep as is</option><option value="plain">Convert to plain Unicode maths</option></select></label></div>
+        <div class="actions"><button id="detect" type="button">Detect columns</button><button id="import" type="button" disabled>Import and split</button><button id="sample" class="ghost" type="button">Use the 30-row sample</button></div>
+        <div id="mapping" class="mapping hidden"></div>
+        <p class="hint">Needs at least 10 unique rows from 3 independent sources. A final-answer column (or a clear last line such as <code>x = 3</code>) enables mathematical scoring; <code>relevant_ids</code> enables retrieval scoring. Import the same file with different split seeds to measure how much results depend on the split.</p>
+      </article>
+      <article class="panel">
+        <h2>Build the retrieval index</h2>
+        <p>RAG modes look up similar solved questions. Only the training split is indexed, so held-out answers can't be retrieved.</p>
+        <label>Retriever<select id="method"><option value="bm25">BM25 keyword search (fast, offline)</option><option value="hybrid">Hybrid: BM25 + multilingual-e5 embeddings</option></select></label>
+        <button id="build" type="button">Build index</button>
+        <div class="row"><h3>Dataset audit</h3><button id="aligned" class="ghost small" type="button">Download aligned file</button></div>
+        <div id="audit" class="audit"><p class="empty">Import a file or use the sample to see split sizes, scripts and warnings.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2 TRAIN -->
+  <section id="tab-train" class="tab hidden">
+    <div class="cols">
+      <article class="panel">
+        <h2>Fine-tune with LoRA</h2>
+        <p>Trains a small adapter on answer tokens only. Rows longer than the sequence length are skipped and listed, never cut off mid-solution.</p>
+        <label>Model<select id="trainModel"></select></label>
+        <div class="three"><label>Epochs<input type="number" id="epochs" value="3" min="1" max="100"></label><label>Sequence length<input type="number" id="maxLength" value="1024" min="128" max="8192"></label><label>LoRA rank<input type="number" id="rank" value="8" min="1" max="128"></label></div>
+        <div class="three"><label>Batch size<input type="number" id="batchSize" value="1" min="1" max="32"></label><label>Gradient accumulation<input type="number" id="accumulation" value="8" min="1" max="128"></label><label>Learning rate<input type="number" id="learningRate" value="0.0002" step="0.00001" min="0.0000001" max="0.01"></label></div>
+        <p id="modelHint" class="hint"></p>
+        <div class="three"><label>LoRA targets<select id="loraTargets"><option value="attention">Attention layers (smaller, faster)</option><option value="all_linear">All linear layers (stronger adaptation)</option></select></label>
+          <label>Checkpoint every N steps (0 = each epoch)<input type="number" id="checkpointSteps" value="0" min="0"></label>
+          <label>GPUs per job<input type="number" id="gpus" value="1" min="1" max="16"></label></div>
+        <div class="actions"><button id="trainOne" type="button">Train this model</button><button id="trainAll" class="ghost" type="button">Train all models</button></div>
+        <p class="hint">Start with Qwen3 0.6B to check your setup. Gemma and Llama need their licences accepted on Hugging Face and <code>hf auth login</code> first. Train-all queues one job per model; with several GPUs they run in parallel. Interrupted runs can be resumed from their last checkpoint.</p>
+      </article>
+      <article class="panel">
+        <div class="row"><h2>Training results</h2><select id="runSelect" aria-label="Training run"></select></div>
+        <div id="runProgress" class="progress hidden"><div class="bar"><span></span></div><p></p></div>
+        <canvas id="lossChart" width="720" height="300" aria-label="Training and validation loss"></canvas>
+        <p class="legend"><span class="key train"></span>Training loss <span class="key val"></span>Validation loss</p>
+        <dl id="runFacts" class="facts"></dl>
+        <button id="resumeRun" class="hidden" type="button">Resume this run from its last checkpoint</button>
+        <h3>Key takeaways</h3><ul id="runNotes" class="notes"><li class="empty">Takeaways appear when a run finishes.</li></ul>
+      </article>
+    </div>
+    <article class="panel">
+      <h2>All training runs</h2>
+      <div class="tablewrap"><table><thead><tr><th>Model</th><th>Status</th><th>Val. loss before</th><th>Val. loss after</th><th>Change</th><th>Rows used / skipped</th><th>Minutes</th><th>Run</th></tr></thead><tbody id="runTable"></tbody></table></div>
+    </article>
+  </section>
+
+  <!-- 3 ASK -->
+  <section id="tab-ask" class="tab hidden">
+    <div class="cols">
+      <article class="panel">
+        <h2>Ask one model</h2>
+        <div class="two"><label>Model<select id="model"></select></label>
+          <label>Mode<select id="mode"><option value="raw">Raw</option><option value="finetuned">Fine-tuned</option><option value="rag_raw">RAG + raw</option><option value="rag_finetuned">RAG + fine-tuned</option></select></label></div>
+        <label>Adapter (fine-tuned modes)<select id="adapter"></select></label>
+        <label>Question<textarea id="question" rows="5" placeholder="বাংলায়, in English, or both">যদি 2x + 6 = 10 হয়, x এর মান কত?</textarea></label>
+        <p id="askHint" class="hint"></p>
+        <details class="settings"><summary>Generation settings</summary>
+          <div class="three"><label>Output tokens<input type="number" id="maxNew" value="256" min="1" max="2048"></label><label>Context tokens<input type="number" id="context" value="2048" min="256" max="32768"></label><label>Passages to retrieve<input type="number" id="topK" value="3" min="1" max="10"></label></div>
+          <div class="two"><label>Temperature (0 = repeatable)<input id="temperature" type="number" value="0" min="0" max="2" step="0.1"></label><label>Repetition penalty (1 = off)<input id="repPen" type="number" value="1.1" min="1" max="2" step="0.05"></label></div>
+        </details>
+        <div class="actions"><button id="ask" type="button">Get answer</button><button id="unload" class="ghost" type="button">Free model memory</button></div>
+      </article>
+      <article class="panel">
+        <div class="row"><h2>Answer</h2><button id="exportAnswer" class="ghost small" type="button">Save as JSON</button></div>
+        <div id="answer" class="answer empty">The answer appears here. The first question loads the model; later questions with the same model are much faster.</div>
+        <dl id="answerFacts" class="facts"></dl>
+        <h3>Key takeaways</h3><ul id="answerNotes" class="notes"></ul>
+        <details><summary>Retrieved passages used</summary><div id="sources"></div></details>
+      </article>
+    </div>
+    <article class="panel">
+      <div class="row"><h2>Compare this question across models and modes</h2><button id="compareRun" type="button">Answer with selected</button></div>
+      <p>Pick any combination. Greyed cells need a trained adapter or a RAG index first. Each model loads once and answers in all its selected modes.</p>
+      <div id="askMatrix" class="matrix"></div>
+      <h3>Key takeaways</h3><ul id="compareNotes" class="notes"><li class="empty">Select cells above, then answer the question in the box at the top.</li></ul>
+      <div id="compareGrid" class="answers"></div>
+    </article>
+  </section>
+
+  <!-- 4 BENCHMARK -->
+  <section id="tab-bench" class="tab hidden">
+    <article class="panel">
+      <div class="row"><h2>Run the held-out benchmark</h2><button id="benchmark" type="button">Run benchmark</button></div>
+      <p>Answers every test question with each selected combination and scores it against the reference: final answers by mathematical equivalence (fractions, decimals, units, sets, algebra), arithmetic steps checked, and 95% confidence intervals for every score. Output and context limits come from the Ask tab.</p>
+      <div id="benchMatrix" class="matrix"></div>
+      <div class="four"><label>Questions to use (0 = all)<input type="number" id="testLimit" value="0" min="0" max="100000"></label><label>Seed<input type="number" id="seed" value="42" min="0"></label>
+        <label>Samples per question<input type="number" id="samples" value="1" min="1" max="20" title="Above 1: sampled answers, majority vote and pass@k"></label><label>GPUs per job<input type="number" id="benchGpus" value="1" min="1" max="16"></label></div>
+      <p class="hint">One sample uses greedy decoding. Several samples (temperature 0.7 unless set higher in the Ask tab) report the mean score, a majority-vote answer and pass@k.</p>
+    </article>
+    <article class="panel">
+      <div class="row"><h2>Results</h2><div class="actions"><select id="reportSelect" aria-label="Benchmark report"></select><button id="resumeReport" class="hidden small" type="button">Resume</button></div></div>
+      <div id="benchProgress" class="progress hidden"><div class="bar"><span></span></div><p></p></div>
+      <div class="row"><label class="inline">Colour by<select id="heatMetric">
+        <option value="final_answer_equiv">Final answer correct (maths)</option><option value="token_f1">Token F1</option><option value="final_answer_exact">Final answer, exact text</option>
+        <option value="question_satisfied">Answer satisfies the question</option><option value="step_accuracy">Arithmetic steps correct</option><option value="vote_equiv">Majority vote correct</option><option value="pass_at_k">Pass@k</option><option value="character_f1">Character F1</option>
+        <option value="script_match">Answer keeps question's script</option><option value="generation_seconds">Seconds per answer (lower is better)</option></select></label>
+        <div class="actions"><button data-export="html" class="ghost small" type="button">HTML report</button><button data-export="csv" class="ghost small" type="button">CSV</button><button data-export="md" class="ghost small" type="button">Takeaways</button><button data-export="json" class="ghost small" type="button">Full JSON</button></div></div>
+      <div id="heatmap" class="heatmap"><p class="empty">Run a benchmark or pick a saved report.</p></div>
+      <h3>Key takeaways</h3><ul id="reportNotes" class="notes"></ul>
+      <details><summary>Paired comparisons (is a change larger than the noise?)</summary><div class="tablewrap"><table><thead><tr><th>Model</th><th>Change</th><th>Mean difference</th><th>95% interval</th><th>Better / worse / tied</th><th>Sign test p</th></tr></thead><tbody id="comparisons"></tbody></table></div></details>
+      <details><summary>All metrics</summary><div class="tablewrap"><table><thead><tr><th>Model</th><th>Mode</th><th>Status</th><th>Final (maths)</th><th>95% CI</th><th>Final exact</th><th>Units ok</th><th>Steps ok</th><th>Satisfies question</th><th>Token F1</th><th>Script kept</th><th>Truncated</th><th>Sec/answer</th><th>GPU GiB</th></tr></thead><tbody id="results"></tbody></table></div></details>
+      <details><summary>Question-by-question</summary><label>Combination<select id="predSelect"></select></label><div id="predictions"></div></details>
+      <p class="hint">Equivalence and step checks cover numbers, fractions, units, sets and simple algebra; proofs and explanations are not verified. Read the predictions before trusting a ranking.</p>
+    </article>
+    <article class="panel">
+      <div class="row"><h2>Combine reports</h2><button id="combine" class="ghost" type="button">Combine selected</button></div>
+      <p>Select reports of the same benchmark on differently seeded splits (or repeated runs) to see the mean and spread of each combination.</p>
+      <select id="combineSelect" multiple size="4" aria-label="Reports to combine"></select>
+      <div id="combineOut"></div>
+    </article>
+  </section>
+
+  <section class="panel jobs" aria-label="Job monitor">
+    <div class="row"><h2>Jobs</h2><div class="actions"><select id="jobSelect" aria-label="Job"></select><button id="cancel" class="danger small" type="button" disabled>Cancel</button></div></div>
+    <div id="queue" class="queue"></div>
+    <p id="jobStatus">No job running.</p>
+    <div id="jobProgress" class="progress hidden"><div class="bar"><span></span></div></div>
+    <pre id="jobLog">Logs from indexing, training, answering and benchmarking appear here.</pre>
+  </section>
+  <footer>Runs on this machine. Your data is not uploaded anywhere; models download from Hugging Face on first use unless local weight folders are configured.</footer>
+</main>
+</body></html>

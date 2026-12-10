@@ -1,0 +1,7 @@
+Version 1.2 test run, 2026-09-30 (CPU, stand-in models: BNQA_TEST_MODEL_PATHS set)
+.........Bangla-English QA Lab: http://127.0.0.1:51833  (workspace: /tmp/tmpeud31u2m; CPU slot)
+  self.chat.ensure([] if self.chat_slot == 'cpu' else [self.chat_slot])
+...........
+----------------------------------------------------------------------
+Ran 56 tests in 227.867s
+OK

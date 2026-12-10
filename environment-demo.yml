@@ -1,0 +1,10 @@
+# Bangla-English QA Lab: minimal environment for demo mode and data preparation only.
+# No PyTorch; cannot train or run models. Create:  conda env create -f conda/environment-demo.yml
+name: bnqa-demo
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - nodejs=22
+  - openpyxl=3.1.5

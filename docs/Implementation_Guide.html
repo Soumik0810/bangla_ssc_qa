@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Bangla-English QA Lab: Implementation Guide (conda edition)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>body{font:16px/1.65 system-ui,"Noto Sans Bengali",sans-serif;max-width:900px;margin:40px auto;padding:0 20px;color:#10312b}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #d6e1db;padding:6px 10px;text-align:left}pre{background:#f2f5f3;padding:12px;overflow-x:auto;border-radius:6px}code{background:#f2f5f3;padding:1px 4px;border-radius:3px}h1,h2{color:#0e6a5a}</style>
+</head>
+<body>
+
+<h1 id="bangla-english-qa-lab-implementation-guide">Bangla-English QA
+Lab: Implementation Guide</h1>
+<p>Version 1.1 (conda edition) · Updated 30 September 2026</p>
+<h2 id="what-this-package-delivers">1. What this package delivers</h2>
+<p>The application takes a mixed Bangla and English QA dataset, creates
+isolated training, validation and test partitions, fine-tunes any of
+five small language models, and compares original and adapted models
+with and without retrieval. The web and desktop interfaces use the same
+Python backend, so the model behavior and saved reports are consistent
+between them.</p>
+<p>The screenshots supplied for this project show spreadsheet columns
+named <code>Question_OCR</code>, <code>Answer_Image</code>, and
+<code>Answer_OCR</code>, with linked question images and Bangla
+mathematical worked solutions. The importer supports this OCR-text
+structure directly. A screenshot is not the complete dataset, so no
+user-data training, accuracy measurement or trained adapter could be
+produced during package construction.</p>
+<p>Version 1.1 was executed end to end with PyTorch 2.8.0, Transformers
+4.56.2, PEFT 0.17.1 and Accelerate 1.10.1 on CPU, using tiny
+random-weight stand-ins built with the real Qwen3, Qwen2 and Gemma 3
+model classes, the real Qwen vocabulary and the official chat templates
+(<code>tests/build_tiny_models.py</code>). Training, adapter reload, all
+four modes, the 20-combination benchmark, the web interface in Chromium
+and the Electron window were exercised. Stand-in outputs are meaningless
+by design, so this verifies the software, not answer quality. See
+<code>VALIDATION.md</code>.</p>
+<h3 id="included-and-excluded">Included and excluded</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Included</th>
+<th>Not included in this delivery</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source for all five model integrations</td>
+<td>Downloaded model weights</td>
+</tr>
+<tr class="even">
+<td>LoRA and QLoRA training code</td>
+<td>Adapters trained on your data</td>
+</tr>
+<tr class="odd">
+<td>Web interface and Electron desktop source</td>
+<td>Compiled/signed desktop installers</td>
+</tr>
+<tr class="even">
+<td>BM25 and optional multilingual hybrid RAG</td>
+<td>OCR extraction or image understanding</td>
+</tr>
+<tr class="odd">
+<td>Evaluation and result exports</td>
+<td>Claimed Bangla math performance numbers</td>
+</tr>
+<tr class="even">
+<td>Sample data and executed software tests, including real-model
+plumbing tests</td>
+<td>CUDA/bitsandbytes execution and the real 0.6B–4B checkpoints (not
+runnable in the build environment)</td>
+</tr>
+</tbody>
+</table>
+<p>No hosted inference API key is required. A Hugging Face token is
+needed for the gated Gemma download after accepting its license. User QA
+data is processed locally by the backend. Hugging Face model downloads
+contact the model host; they do not constitute remote inference on your
+questions.</p>
+<h2 id="model-selection-and-meaning-of-the-modes">2. Model selection and
+meaning of the modes</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Role in the experiment</th>
+<th>Practical caveat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qwen3 0.6B</td>
+<td>Smallest checkpoint; first smoke run</td>
+<td>May lack sufficient reasoning capacity for long math solutions</td>
+</tr>
+<tr class="even">
+<td>Gemma 3 1B IT</td>
+<td>Alternate model-family baseline</td>
+<td>Gated weights and Gemma terms; text-only 1B variant</td>
+</tr>
+<tr class="odd">
+<td>Qwen2.5 1.5B Instruct</td>
+<td>Earlier instruction-model baseline</td>
+<td>Smaller multilingual coverage than Qwen3; Bangla quality must be
+measured</td>
+</tr>
+<tr class="even">
+<td>Qwen3 1.7B</td>
+<td>Intermediate size comparison</td>
+<td>More memory and compute than 0.6B</td>
+</tr>
+<tr class="odd">
+<td>Qwen3 4B</td>
+<td>Largest checkpoint in the set</td>
+<td>Best treated as a server-side training candidate</td>
+</tr>
+</tbody>
+</table>
+<p>The official cards describe multilingual support for the Qwen3 and
+Gemma families; this is not proof of Bangla-English code-switching or
+mathematical correctness on your corpus. Three Qwen3 sizes make a
+controlled capacity comparison possible. There are five distinct
+checkpoints but only three model families.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Interface label</th>
+<th>Internal value</th>
+<th>What it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raw</td>
+<td><code>raw</code></td>
+<td>Published instruction/chat checkpoint plus task prompt</td>
+</tr>
+<tr class="even">
+<td>Fine-tuned</td>
+<td><code>finetuned</code></td>
+<td>Same base checkpoint plus your saved LoRA adapter</td>
+</tr>
+<tr class="odd">
+<td>RAG + raw</td>
+<td><code>rag_raw</code></td>
+<td>Retrieved training passages added to the raw model prompt</td>
+</tr>
+<tr class="even">
+<td>RAG + fine-tuned</td>
+<td><code>rag_finetuned</code></td>
+<td>Retrieved training passages added to the adapted model prompt</td>
+</tr>
+</tbody>
+</table>
+<p>“Raw” is not a pretrained base checkpoint. Fine-tuning adapts an
+already instruction-trained model. RAG + fine-tuned reuses the ordinary
+QA adapter; this release does not separately train a
+retrieval-conditioned adapter. A missing adapter causes an explicit
+error or skipped benchmark row. The app never silently substitutes the
+raw model for a fine-tuned mode.</p>
+<p>All Qwen3 inference and training prompts disable the optional
+thinking mode for consistent answer-only comparisons. Worked
+mathematical explanations can still appear in the answer. The code does
+not collect hidden reasoning traces.</p>
+<h2 id="architecture-and-execution-flow">3. Architecture and execution
+flow</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Module</th>
+<th>Input → output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Import and audit</td>
+<td><code>bnqa/data.py</code></td>
+<td>XLSX/JSON/JSONL/CSV/TSV → normalized rows, manifests and splits</td>
+</tr>
+<tr class="even">
+<td>Index</td>
+<td><code>bnqa/retrieval.py</code></td>
+<td>Training rows → BM25 documents or hybrid vectors</td>
+</tr>
+<tr class="odd">
+<td>Fine-tune</td>
+<td><code>bnqa/train.py</code></td>
+<td>Training and validation rows → adapter, loss logs, run manifest</td>
+</tr>
+<tr class="even">
+<td>Model execution</td>
+<td><code>bnqa/engine.py</code></td>
+<td>Model, mode, question and optional passages → answer and runtime
+measurements</td>
+</tr>
+<tr class="odd">
+<td>Benchmark and compare</td>
+<td><code>bnqa/workflow.py</code></td>
+<td>Frozen test rows or one question × chosen model/mode cells →
+predictions and reports</td>
+</tr>
+<tr class="even">
+<td>Takeaways</td>
+<td><code>bnqa/insights.py</code></td>
+<td>Measured losses, answers and scores → key takeaways</td>
+</tr>
+<tr class="odd">
+<td>Local API</td>
+<td><code>bnqa/server.py</code></td>
+<td>UI requests → one heavy subprocess job at a time</td>
+</tr>
+<tr class="even">
+<td>Browser UI</td>
+<td><code>web/</code></td>
+<td>Controls, loss chart, evidence view, report table and export</td>
+</tr>
+<tr class="odd">
+<td>Desktop wrapper</td>
+<td><code>desktop/</code></td>
+<td>Local Python backend or SSH-forwarded backend → same interface in a
+native window</td>
+</tr>
+</tbody>
+</table>
+<p>Training, indexing, inference and evaluation are background
+subprocess jobs. The interface polls their status and output logs. A
+single server accepts one heavy job at a time to reduce GPU memory
+conflicts. Do not launch another backend or concurrent CLI training on
+the same GPU without managing resources yourself.</p>
+<p>Interactive questions and single-question comparisons go to a
+persistent inference worker that keeps the last model (and its adapter)
+in memory, so only the first question with a model pays the load cost;
+the UI shows whether the load was reused. Training and benchmark jobs
+stop that worker first to free GPU memory, and <strong>Free model
+memory</strong> in Ask does the same manually. Raw and fine-tuned modes
+of one model share one loaded base: raw modes run with the adapter
+disabled, which a test confirms is numerically identical to the plain
+base model. A benchmark therefore loads each model once for all four
+modes, then unloads it. Any running job can be cancelled from the Jobs
+panel. Generation speed excludes model-loading time. Total request time
+includes retrieval, loading and generation. The system produces a
+complete answer at job completion; token-by-token streaming is not
+implemented.</p>
+<h2 id="installation-with-conda">4. Installation with conda</h2>
+<p>This edition uses a <strong>conda environment</strong>. Conda
+provides Python 3.11 and Node.js 22 (for the desktop app). Inside the
+environment, pip installs the exact pinned machine-learning stack:
+PyTorch 2.8.0, Transformers 4.56.2, PEFT 0.17.1, Accelerate 1.10.1 and
+the others listed in the environment files. PyTorch no longer publishes
+new releases to its own conda channel, so its official wheels are used.
+Everything lives inside the environment folder; nothing is installed
+system-wide and no administrator rights are needed.</p>
+<h3 id="install-conda">Install conda</h3>
+<p>Install <strong>Miniforge</strong> (recommended; it uses the free
+conda-forge channel) from https://conda-forge.org/download/. Miniconda
+or Anaconda also work; the environment files select conda-forge
+explicitly. Open a new terminal afterwards (on Windows: the
+<strong>Miniforge Prompt</strong>) and check
+<code>conda --version</code>.</p>
+<h3 id="environment-files">Environment files</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Use</th>
+<th>PyTorch build</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>conda/environment-cuda.yml</code></td>
+<td>Linux or Windows with an NVIDIA GPU</td>
+<td><code>torch==2.8.0+cu126</code> from the PyTorch CUDA 12.6 index,
+plus bitsandbytes for 4-bit</td>
+</tr>
+<tr class="even">
+<td><code>conda/environment-cpu.yml</code></td>
+<td>Linux or Windows without a suitable GPU</td>
+<td><code>torch==2.8.0+cpu</code></td>
+</tr>
+<tr class="odd">
+<td><code>conda/environment-macos.yml</code></td>
+<td>macOS (Apple silicon or Intel)</td>
+<td><code>torch==2.8.0</code> (runs on CPU in this app)</td>
+</tr>
+<tr class="even">
+<td><code>conda/environment-demo.yml</code></td>
+<td>Demo mode and data preparation only</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>All create an environment named <code>bnqa</code> (the demo one is
+<code>bnqa-demo</code>). The CUDA runtime ships inside the PyTorch
+wheel: no system CUDA toolkit or conda <code>cudatoolkit</code> package
+is needed, only an NVIDIA driver that supports CUDA 12.6.</p>
+<h3 id="linux-gpu-server-for-example-an-rtx-a6000">Linux GPU server (for
+example an RTX A6000)</h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/conda_setup.sh cuda</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli doctor</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve <span class="at">--port</span> 8765</span></code></pre></div>
+<p><code>scripts/conda_setup.sh</code> creates the environment (or
+updates it with <code>--prune</code> if it already exists), runs
+<code>pip check</code> and <code>doctor</code>, and records
+<code>installed-environment-bnqa.txt</code> (pip freeze) and
+<code>conda/environment-bnqa.lock.yml</code> (conda export) for
+reproducibility. The same can be done by hand:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">-f</span> conda/environment-cuda.yml</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span></code></pre></div>
+<p>A user-space environment cannot repair an old host NVIDIA driver. The
+pinned sentencepiece wheel needs glibc 2.27 or newer; on older
+distributions (for example CentOS 7) see Troubleshooting.</p>
+<p>Optionally choose one GPU and move caches to a spacious
+directory:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">CUDA_VISIBLE_DEVICES</span><span class="op">=</span>0</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">HF_HOME</span><span class="op">=</span>/absolute/path/to/your/model_cache</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">BNQA_HOME</span><span class="op">=</span>/absolute/path/to/your/qa_workspace</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve</span></code></pre></div>
+<p><code>BNQA_HOME</code> stores datasets, indexes, adapters and
+reports. <code>HF_HOME</code> stores downloaded model files. Allow
+substantial storage for five models. To make these settings permanent
+for the environment:
+<code>conda env config vars set -n bnqa HF_HOME=/path BNQA_HOME=/path</code>,
+then re-activate.</p>
+<h3 id="cpu-only-linux">CPU-only Linux</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/conda_setup.sh cpu</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve</span></code></pre></div>
+<p>Select CPU and native precision in the interface. CPU uses float32;
+4-bit is CUDA-only. Start with Qwen3 0.6B and a short output limit. CPU
+training works but may be very slow.</p>
+<h3 id="windows">Windows</h3>
+<p>In the <strong>Miniforge Prompt</strong> (or any PowerShell after
+<code>conda init powershell</code>):</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>powershell <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File scripts\conda_setup<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Profile cuda</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>conda activate bnqa</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m bnqa<span class="op">.</span><span class="fu">cli</span> doctor</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m bnqa<span class="op">.</span><span class="fu">cli</span> serve</span></code></pre></div>
+<p>Use <code>-Profile cpu</code> without a compatible NVIDIA GPU. If
+script execution is restricted by policy, run
+<code>conda env create -f conda\environment-cuda.yml</code>
+directly.</p>
+<h3 id="macos">macOS</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/conda_setup.sh macos</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve</span></code></pre></div>
+<p>Apple GPU (MPS) acceleration is not implemented; models run on
+CPU.</p>
+<h3 id="updating-removing-and-moving-the-environment">Updating, removing
+and moving the environment</h3>
+<ul>
+<li>Update after changing an environment file:
+<code>conda env update -n bnqa -f conda/environment-cuda.yml --prune</code>
+(or rerun the setup script).</li>
+<li>Remove: <code>conda env remove -n bnqa</code>. The workspace
+(<code>BNQA_HOME</code>) and model cache (<code>HF_HOME</code>) are
+separate and are not deleted.</li>
+<li>Another machine: use the same environment file. The
+<code>.lock.yml</code> export records exact versions from a working
+machine.</li>
+<li>Another environment name:
+<code>bash scripts/conda_setup.sh cuda myname</code>, then set
+<code>BNQA_CONDA_ENV=myname</code> for the launch scripts and desktop
+app.</li>
+</ul>
+<h3 id="gemma-access">Gemma access</h3>
+<p>Visit the official <code>google/gemma-3-1b-it</code> model page,
+review and accept its terms, then authenticate in the backend
+environment:</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">hf</span> auth login</span></code></pre></div>
+<p>Do not put your token in source files, configuration examples,
+reports or screenshots. Other selected checkpoints are publicly
+downloadable, subject to their published licenses.</p>
+<h3 id="offline-use">Offline use</h3>
+<p>Run the desired models and hybrid encoder once while online to
+populate the cache. Then set <code>HF_HUB_OFFLINE=1</code> and
+<code>TRANSFORMERS_OFFLINE=1</code>. Offline mode fails if a required
+model, tokenizer or revision was never cached. No cloud fallback is
+provided.</p>
+<p>Alternatively, point the app at local folders (for example weights
+copied from another machine) with a JSON map of model key to folder,
+either in <code>&lt;workspace&gt;/model_paths.json</code> or via
+<code>BNQA_MODEL_PATHS</code> (a file path or inline JSON):</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;qwen3_06b&quot;</span><span class="fu">:</span> <span class="st">&quot;/data/models/Qwen3-0.6B&quot;</span><span class="fu">,</span> <span class="dt">&quot;gemma3_1b&quot;</span><span class="fu">:</span> <span class="st">&quot;/data/models/gemma-3-1b-it&quot;</span><span class="fu">}</span></span></code></pre></div>
+<p><code>python -m bnqa.cli doctor</code> lists the active overrides,
+and the model grid marks them “local weights”.</p>
+<h2 id="preparing-your-spreadsheet-or-json">5. Preparing your
+spreadsheet or JSON</h2>
+<h3 id="minimal-schema">Minimal schema</h3>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ot">[</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;SSC_BAR_GM_2023_Q01&quot;</span><span class="fu">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Question_OCR&quot;</span><span class="fu">:</span> <span class="st">&quot;যদি 2x + 6 = 10 হয়, x এর মান নির্ণয় কর।&quot;</span><span class="fu">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Answer_OCR&quot;</span><span class="fu">:</span> <span class="st">&quot;উভয় পাশ থেকে 6 বিয়োগ করলে 2x = 4। তাই x = 2।&quot;</span><span class="fu">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;source_id&quot;</span><span class="fu">:</span> <span class="st">&quot;SSC_BAR_GM_2023&quot;</span><span class="fu">,</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Question_Image&quot;</span><span class="fu">:</span> <span class="st">&quot;SSC_BAR_GM_2023_Q01.png&quot;</span><span class="fu">,</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Answer_Image&quot;</span><span class="fu">:</span> <span class="st">&quot;SSC_BAR_GM_2023_A01.png&quot;</span><span class="fu">,</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;final_answer&quot;</span><span class="fu">:</span> <span class="st">&quot;2&quot;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="ot">]</span></span></code></pre></div>
+<p>The example explains a record, but import requires at least 10 valid
+unique QA rows and 3 independent source groups. Use real, sufficiently
+diverse training data for experiments. The bundled 30-row illustrative
+sample is intentionally small and repetitive and cannot establish
+generalization performance.</p>
+<h3 id="columns">Columns</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Required?</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Question_OCR</code> / mapped question column</td>
+<td>Yes</td>
+<td>Question text</td>
+</tr>
+<tr class="even">
+<td><code>Answer_OCR</code> / mapped answer column</td>
+<td>Yes</td>
+<td>Reference worked answer</td>
+</tr>
+<tr class="odd">
+<td><code>source_id</code> / mapped group column</td>
+<td>Strongly recommended</td>
+<td>Exam, chapter or original-document grouping</td>
+</tr>
+<tr class="even">
+<td><code>id</code></td>
+<td>Optional</td>
+<td>Stable unique QA identity; generated from content if absent</td>
+</tr>
+<tr class="odd">
+<td><code>Question_Image</code>, <code>Question_Images</code> or
+<code>Images</code></td>
+<td>Optional</td>
+<td>Filename-derived grouping fallback; no image download</td>
+</tr>
+<tr class="even">
+<td><code>Answer_Image</code></td>
+<td>Optional</td>
+<td>Provenance metadata</td>
+</tr>
+<tr class="odd">
+<td><code>final_answer</code></td>
+<td>Optional</td>
+<td>Human-curated concise final answer for exact-final-answer
+scoring</td>
+</tr>
+<tr class="even">
+<td><code>relevant_ids</code></td>
+<td>Optional</td>
+<td>Known relevant TRAIN row IDs for retrieval metrics; list or
+comma-separated IDs</td>
+</tr>
+</tbody>
+</table>
+<p>Generic <code>question</code> and <code>answer</code> names work as
+fallbacks. Use the UI mapping controls for other names. JSON may be a
+row array or contain an array under <code>data</code>, <code>rows</code>
+or <code>Sheet1</code>. JSONL is one object per line. XLSX defaults to
+its first active sheet, or select a named sheet. The importer does not
+support legacy binary <code>.xls</code>, PDF or screenshots.</p>
+<h3 id="source-grouping-and-leakage-control">Source grouping and leakage
+control</h3>
+<p>The importer preserves Unicode with NFC normalization; it does not
+replace Bangla numerals, strip operators, transliterate text, or use
+aggressive ASCII cleanup. Exact question-answer duplicates are removed.
+Empty QA rows are rejected and reported.</p>
+<p>Rows are joined into connected groups when they share a source ID OR
+an identical normalized question. This keeps identical questions with
+differing answers in one partition, even when their source labels
+differ. Groups are shuffled with a fixed seed and assigned approximately
+80/10/10 by group count. The row ratios may differ if exams contain
+different numbers of questions. At least one validation and test group
+is required.</p>
+<p>Without explicit source IDs, a filename such as
+<code>SSC_BAR_GM_2023_Q01.png</code> yields
+<code>SSC_BAR_GM_2023</code>. If no recognizable filename exists, the
+fallback groups identical questions only and emits a warning. This does
+not catch paraphrases or near-duplicates. Add reliable source IDs and
+manually inspect repeated templates, versions and OCR variants. Do not
+assign random row-level source IDs just to defeat leakage checks.</p>
+<p>In math datasets, grouping by exam alone can still leave nearly
+identical textbook exercises across exams. Consider stronger groups by
+original problem, textbook source or problem-template family for a
+harder generalization test. Decide your grouping policy before looking
+at test results.</p>
+<h3 id="ocr-and-mathematical-integrity">OCR and mathematical
+integrity</h3>
+<p>Review minus versus hyphen, superscripts, fractions, square roots,
+inequalities, set membership, subscripts, decimal points and the
+difference between Bengali and Latin digits. Preserve multiline
+solutions. Normalize expressions only after manual review. Do not
+automatically remove “unusual” characters from mathematical text.</p>
+<p>The visible sheet includes multi-part questions. This release keeps
+each row as one QA example. Splitting subparts can be useful, but retain
+the common statement and source group so related subparts do not leak
+between splits. A diagram-dependent problem needs a faithful text
+description or a separate vision pipeline. These five text models cannot
+inspect linked images.</p>
+<h2 id="retrieval-augmented-generation">6. Retrieval-augmented
+generation</h2>
+<p>Choose <strong>BM25</strong> to use lexical retrieval with no
+embedding download. Bengali script segments, Latin words, numbers and
+mathematical operators contribute to matching. This is useful for
+mixed-script questions, but does not understand paraphrases or translate
+Bangla into English.</p>
+<p>Choose <strong>Hybrid</strong> for multilingual E5 embeddings
+combined with BM25 through reciprocal-rank fusion. The encoder is
+<code>intfloat/multilingual-e5-small</code>, with the required
+<code>query:</code> and <code>passage:</code> prefixes. It runs on CPU
+to keep GPU memory available for the language model. Hybrid chunks use
+384 E5 tokens with 64-token overlap, below the encoder’s 512-token
+limit. BM25-only chunks use 1,100 characters with 200-character overlap.
+Indexes are separate for the two methods.</p>
+<p>Only the training split is indexed. Every passage records its row ID
+and source ID. Retrieval searches question-and-answer examples from
+training. This is a QA-example knowledge base, not a textbook ingestion
+pipeline. The UI displays the passages actually included in the final
+prompt, not merely all candidates retrieved.</p>
+<p>The configured top-k defaults to 3. If the prompt exceeds the context
+budget, the app drops the lowest-ranked complete passages until it fits.
+It refuses a question that remains too long rather than silently
+chopping off its beginning. RAG similarity scores are ranking values,
+not calibrated confidence or correctness probabilities.</p>
+<p>The model receives instructions to treat retrieved text as untrusted
+reference data and cite labels such as <code>[S1]</code>. The app does
+not enforce or verify citation correctness. Irrelevant retrieved worked
+solutions can harm reasoning. Inspect retrieval relevance separately
+from answer similarity.</p>
+<p>This release does not add an external document corpus through the UI.
+For a future textbook corpus, define its provenance and evaluation
+exposure policy separately before integrating it.</p>
+<h2 id="training-step-by-step">7. Training step by step</h2>
+<ol type="1">
+<li>Import and audit the actual dataset. Correct OCR and source IDs
+before an important run.</li>
+<li>Select Qwen3 0.6B initially. Choose CUDA and native precision on a
+sufficiently large GPU, or CUDA 4-bit for QLoRA.</li>
+<li>Start with one epoch, a sequence length that covers your rows, batch
+size 1 and LoRA rank 8 for an environment smoke run.</li>
+<li>Review the manifest’s <code>train_used</code>,
+<code>validation_used</code>, and excluded row IDs. Long mathematical
+solutions are excluded in full if they exceed the token budget. No
+partially clipped answer is trained.</li>
+<li>For the actual experiment, choose hyperparameters using validation
+results. The default is 3 epochs, learning rate 2e-4, batch size 1,
+accumulation 8, rank 8, alpha 16, dropout 0.05 and 1,024 total
+tokens.</li>
+<li>Watch the progress bar (step, total and estimated time left) and the
+measured train/validation loss in the Train panel. Cancel from the Jobs
+panel if needed; the run is marked cancelled and never offered as an
+adapter.</li>
+<li>After completion, select the saved adapter in Ask. Run the held-out
+comparison only after fixing your model-selection procedure.</li>
+<li>Use Train all five sequentially to repeat the same configuration
+across checkpoints. Each model gets its own worker, run folder and
+adapter. Check each run; a gated-download failure does not create a
+valid adapter.</li>
+</ol>
+<h3 id="training-implementation">Training implementation</h3>
+<p>LoRA targets the attention projections (<code>q_proj</code>,
+<code>k_proj</code>, <code>v_proj</code>, <code>o_proj</code>) by
+default; <strong>All linear layers</strong> also adapts
+<code>gate_proj</code>, <code>up_proj</code> and <code>down_proj</code>
+for stronger adaptation at roughly 2–3× the trainable parameters. The
+base weights remain frozen. QLoRA additionally loads base weights in NF4
+with double quantization and uses PEFT’s k-bit preparation. Gradient
+checkpointing reduces activation memory. CUDA compute uses bfloat16 when
+supported, otherwise float16; CPU uses float32.</p>
+<p>Loss is causal cross-entropy over assistant answer tokens. Prompt and
+padding labels are <code>-100</code>. Each model’s chat template is
+used, and the code checks that the training answer follows the exact
+inference prompt. A template mismatch fails explicitly. No tokenizer
+vocabulary is rewritten.</p>
+<p>Validation loss is measured before training, at each epoch, and at
+the end. The adapter from the lowest-validation-loss checkpoint is saved
+to <code>adapter/</code>. Intermediate checkpoints (which include
+optimizer state several times the adapter size) are deleted afterwards
+unless the configuration sets <code>"keep_checkpoints": true</code>. The
+training manifest records hyperparameters, dependency versions, dataset
+hash, model revision, excluded samples, duration, parameter counts and
+CUDA allocated-memory peak when available.</p>
+<p>The run also measures how many characters each tokenizer packs into
+one token for each script on your own rows. Bangla typically costs far
+more tokens than English, which matters for sequence-length and output
+budgets. The UI’s takeaways are computed from the run: validation-loss
+change, overfitting (validation loss rising after its best epoch), a
+large train/validation gap, excluded long rows with the 95th-percentile
+row length, tokenizer cost by script, small-data warnings,
+trainable-parameter share and duration. Reduced loss alone does not
+establish improved math correctness. Different tokenizers make
+cross-model loss values inappropriate as a direct quality ranking;
+compare loss within a model, and evaluate all models on the same
+held-out questions.</p>
+<h3 id="sequence-length-fairness">Sequence-length fairness</h3>
+<p>The same token cap can exclude different rows for different model
+tokenizers. Review coverage for all five models. Prefer a cap that
+retains the intended training set on each model, or explicitly construct
+and document a common retained subset. Do not describe different
+training subsets as a strictly controlled model comparison.</p>
+<p>Automatic resume from interrupted checkpoints is not exposed; start a
+new run after a cancelled or interrupted job. There is no multi-GPU DDP
+launcher in this release.</p>
+<h2 id="inference-and-evidence-inspection">8. Inference and evidence
+inspection</h2>
+<p>Choose a dataset, model and mode. Fine-tuned modes require a
+completed adapter associated with exactly that model and dataset. RAG
+modes require a matching index. The same UI choices apply in the desktop
+app.</p>
+<p>Set output-token and context budgets separately. Default output is
+256 tokens; long worked solutions may need 512–1,024. Total prompt plus
+output reservation must fit the context limit. The configurable limit
+goes up to 32,768 tokens; stay within what the model and your GPU memory
+support.</p>
+<p>Temperature 0 uses greedy generation. Higher temperatures enable
+sampling with top-p 0.9. Benchmarks force temperature 0 regardless of
+the interactive value. Greedy outputs are repeatable within a fixed
+environment, but different kernels, dependency versions or hardware can
+still change results.</p>
+<p>The result shows the answer, actual included passages, generation
+seconds, loading seconds, output-token count, tokens/second and GPU
+allocated-memory peak when applicable. If output reaches the token cap,
+the takeaway warns that the solution may be incomplete. CUDA memory is
+PyTorch-allocated memory, not whole-process resident memory reported by
+every system tool.</p>
+<p>Per-answer takeaways are measured, not generic: whether the answer
+kept the question’s dominant script, the extracted
+<code>&lt;final&gt;</code> value, which retrieved passages were cited,
+whether the answer copies long phrases from a retrieved solution,
+dropped passages, truncation, and load reuse.</p>
+<p><strong>Compare this question across models and modes</strong> (below
+the answer) runs one question through any cells of the 5 × 4 grid and
+shows the answers side by side, with takeaways on final-answer
+agreement, speed, language drift and truncation. Cells are greyed out
+until the model has an adapter (fine-tuned modes) or an index is
+selected (RAG modes).</p>
+<p>No scalar “confidence score” is fabricated. A well-written answer, a
+retrieval match and a high similarity metric are not calibrated evidence
+that a mathematical solution is correct.</p>
+<h2 id="evaluating-all-20-combinations">9. Evaluating all 20
+combinations</h2>
+<p>The Benchmark tab’s grid allows any subset of the 20 cells; click a
+model or mode heading to toggle a whole row or column. All completed
+combinations use the same saved test IDs. The newest completed adapter
+for each model and dataset is chosen automatically. For a reproducible
+specific adapter choice, use the CLI <code>adapters</code> map in the
+benchmark configuration.</p>
+<p>For each model with an adapter, benchmark raw and adapted modes use
+the recorded base revision. Unadapted models use their downloaded main
+revision, which is recorded in prediction metadata. Preserve the report,
+manifests and environment freeze for later reproduction.</p>
+<h3 id="metrics-implemented">Metrics implemented</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Definition and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exact match</td>
+<td>Case-folded, NFC and whitespace-normalized full-answer string
+equality; citation labels are removed</td>
+</tr>
+<tr class="even">
+<td>Token F1</td>
+<td>Multiset overlap F1 over the application’s Unicode/script/operator
+tokenizer</td>
+</tr>
+<tr class="odd">
+<td>Character F1</td>
+<td>Multiset character-overlap F1 after space removal; NOT chrF or a
+semantic metric</td>
+</tr>
+<tr class="even">
+<td>Final-answer exact</td>
+<td>Optional equality of generated
+<code>&lt;final&gt;...&lt;/final&gt;</code> content to human
+<code>final_answer</code>; missing tags score zero</td>
+</tr>
+<tr class="odd">
+<td>Retrieval recall</td>
+<td>Fraction of supplied gold <code>relevant_ids</code> present in
+actually included passage row IDs</td>
+</tr>
+<tr class="even">
+<td>Retrieval MRR</td>
+<td>Reciprocal rank of the first relevant included passage, only with
+supplied relevance labels</td>
+</tr>
+<tr class="odd">
+<td>Generation seconds</td>
+<td>Measured model generation time, excluding model load and
+retrieval</td>
+</tr>
+<tr class="even">
+<td>Tokens/second</td>
+<td>Generated-token count divided by generation time; tokenizers differ
+across models</td>
+</tr>
+<tr class="odd">
+<td>Peak GPU GiB</td>
+<td>Per-query CUDA allocated-memory peak; summary is the mean of those
+query peaks</td>
+</tr>
+<tr class="even">
+<td>Total seconds</td>
+<td>Per-request time including retrieval setup, loading when needed and
+generation</td>
+</tr>
+</tbody>
+</table>
+<p>The report also provides question-script slices:
+<code>bangla_script</code>, <code>mixed_script</code>, and
+<code>latin_or_other</code>. These are character heuristics. A Bangla
+question containing the variable <code>x</code> can be marked mixed;
+this is not a reliable linguistic code-switch classifier.</p>
+<p>For exact final-answer scoring, <code>1/2</code> and <code>0.5</code>
+are different strings. Symbolic equivalence, proof validity, constraint
+satisfaction, units and numerical tolerance are not automatically
+checked. BLEU, ROUGE, BERTScore and LLM-judge scores are not implemented
+in this version. The available metrics are named precisely to avoid
+implying those algorithms.</p>
+<h3 id="automatic-takeaways">Automatic takeaways</h3>
+<p>Takeaways rank on final-answer accuracy when every completed
+combination has <code>final_answer</code> references, otherwise on token
+F1. They name a winner only when one exists: ties and all-zero results
+are reported as such, and the heatmap uses a neutral colour when all
+values are equal. They add the best mode per model; the mean effect of
+fine-tuning, RAG, and both, with question-level counts of
+better/worse/tied answers; the best combination per script slice; a
+speed/quality alternative within 0.02 of the best score; language
+fidelity; truncation; retrieval recall when labelled; and a small-sample
+warning below 30 questions. Failed, skipped or partial combinations are
+not ranked as successful measurements. The report still retains their
+reasons and any partial predictions for diagnosis.</p>
+<p>These are exploratory single-seed comparisons. They do not include
+confidence intervals or significance tests. Before making a paper-level
+claim, repeat training with multiple seeds, collect blinded human
+ratings, and investigate OCR and retrieval failures. A small positive
+metric delta is not sufficient evidence of improvement.</p>
+<h3 id="suggested-human-review-sheet">Suggested human review sheet</h3>
+<p>For each held-out prediction, record: question ID, model, mode, final
+answer correct/incorrect/indeterminate, solution steps
+correct/incorrect, OCR issue present, required diagram missing, evidence
+relevant, citation supported, language appropriate, and reviewer notes.
+Have a second reviewer adjudicate a subset. Keep test review separate
+from hyperparameter selection.</p>
+<h2 id="results-and-saved-artifacts">10. Results and saved
+artifacts</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Location under <code>BNQA_HOME</code></th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>datasets/&lt;id&gt;/</code></td>
+<td>Train/validation/test JSON and import manifest</td>
+</tr>
+<tr class="even">
+<td><code>indexes/&lt;id&gt;/</code></td>
+<td>Passage JSON, retrieval manifest and optional NumPy vectors</td>
+</tr>
+<tr class="odd">
+<td><code>runs/&lt;id&gt;/</code></td>
+<td>Training manifest (with takeaways and tokenizer profile), metrics
+JSONL, progress JSON and adapter</td>
+</tr>
+<tr class="even">
+<td><code>jobs/&lt;id&gt;/</code></td>
+<td>Request, status, output log and result JSON</td>
+</tr>
+<tr class="odd">
+<td><code>reports/&lt;id&gt;/</code></td>
+<td>Full benchmark JSON, CSV summary, standalone HTML, Markdown
+takeaways</td>
+</tr>
+<tr class="even">
+<td><code>uploads/&lt;id&gt;/</code></td>
+<td>Original uploaded dataset bytes</td>
+</tr>
+</tbody>
+</table>
+<p>All data remains in this workspace unless you copy or export it. Logs
+and prediction files may contain private QA text; manage them
+accordingly. No automatic cloud backup or deletion UI is included. The
+dataset is content-addressed; importing the same content and split seed
+reuses the same ID.</p>
+<p>Interactive answers export as JSON. Benchmark exports include
+per-question predictions and references in the full JSON; CSV contains
+aggregate rows. Training results and live losses can be read in the UI
+and directly from the run directory. The web interface renders equations
+as preserved plain text rather than a LaTeX typesetting engine.</p>
+<h2 id="desktop-and-remote-a6000-workflow">11. Desktop and remote A6000
+workflow</h2>
+<h3 id="run-desktop-from-source">Run desktop from source</h3>
+<p>Node.js 22 comes with the conda environment, so no separate Node
+installation is needed. From the project root:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/start_desktop.sh          <span class="co"># Windows: powershell -File scripts\start_desktop.ps1</span></span></code></pre></div>
+<p>The script runs <code>npm install</code> on first use, points the app
+at the environment’s Python and starts it. Manually, with the
+environment active:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> desktop</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> start</span></code></pre></div>
+<p>When <code>BNQA_PYTHON</code> is not set, the desktop app looks for
+the conda environment named by <code>BNQA_CONDA_ENV</code> (default
+<code>bnqa</code>): first the active environment, then the
+<code>envs</code> folder of common conda installations (Miniforge,
+Miniconda, Anaconda, Mambaforge, <code>~/.conda</code>,
+<code>/opt/conda</code>, and on Windows <code>%LOCALAPPDATA%</code> and
+<code>C:\ProgramData</code>). This lets a packaged desktop app started
+from an icon find the environment without extra settings.</p>
+<p>Electron is pinned to 44.5.0 and electron-builder to 26.15.3. Keep
+the generated package lock and update both deliberately.
+<code>npm run smoke</code> launches the app, waits for the backend,
+saves a screenshot to the temp folder and exits, which is a quick
+installation check. If a GUI-less or GPU-less Linux display shows a
+blank window, start Electron with <code>--disable-gpu</code>
+(e.g. <code>npx electron . --disable-gpu</code>). The renderer uses
+context isolation, a sandbox, no Node integration and no arbitrary
+external navigation.</p>
+<p>For a desktop preview without model dependencies:</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="va">BNQA_DEMO</span><span class="op">=</span>1 <span class="ex">npm</span> start</span></code></pre></div>
+<p>Set <code>BNQA_PYTHON</code> to the full Python interpreter path if
+<code>python3</code> is not the environment you want. Windows example
+appears in the README. macOS can run the CPU backend with a compatible
+native PyTorch installation, but MPS acceleration is not implemented or
+tested.</p>
+<h3 id="share-one-workspace-between-browser-and-desktop">Share one
+workspace between browser and desktop</h3>
+<p>By default, browser runs save under the project directory and desktop
+runs save in the operating system’s application-data directory. To share
+one dataset and adapter collection, set <code>BNQA_HOME</code> to the
+same absolute folder before launching either. Run only one backend for
+that workspace. Alternatively, set
+<code>BNQA_URL=http://127.0.0.1:8765</code> to have the desktop attach
+to an already running web backend.</p>
+<h3 id="use-your-server-from-a-laptop">Use your server from a
+laptop</h3>
+<p>On the A6000 server, start the backend bound to loopback:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="va">CUDA_VISIBLE_DEVICES</span><span class="op">=</span>0 <span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve <span class="at">--port</span> 8765</span></code></pre></div>
+<p>From the laptop:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-N</span> <span class="at">-L</span> 8765:127.0.0.1:8765 your_user@your_server</span></code></pre></div>
+<p>Open <a href="http://127.0.0.1:8765"
+class="uri">http://127.0.0.1:8765</a> in the laptop browser, or start
+the laptop desktop app:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">BNQA_URL</span><span class="op">=</span>http://127.0.0.1:8765 <span class="ex">npm</span> start</span></code></pre></div>
+<p>The desktop accepts only localhost URLs. SSH handles transport and
+authentication. File uploads made in the laptop UI are stored on the
+server because that is where the backend runs. No laptop GPU is required
+for this arrangement.</p>
+<h3 id="build-installers">Build installers</h3>
+<p>From <code>desktop/</code>, run <code>npm run dist</code>. Electron
+Builder packages the UI and Python source as extra resources and builds
+for the current OS. Python, CUDA, ML dependencies and model weights are
+not embedded. Install them separately and point <code>BNQA_PYTHON</code>
+to the correct environment.</p>
+<p>This delivery does not include prebuilt <code>.exe</code>,
+<code>.dmg</code> or <code>.AppImage</code> files. Linux desktop systems
+need the libraries required by Electron. On a headless server, use the
+browser/SSH workflow rather than installing a GUI. Do not disable
+Electron’s sandbox to work around a host configuration problem.</p>
+<p>Wait for active jobs to finish before closing the owning desktop app
+or stopping the backend. The desktop blocks a normal window close while
+its backend reports an active job. A forced OS termination can interrupt
+status tracking, and a child worker may continue; inspect processes and
+logs before restarting.</p>
+<h2 id="hardware-starting-points">12. Hardware starting points</h2>
+<p>These are initial configuration choices, not measured speed or memory
+promises.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hardware</th>
+<th>Initial workflow</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Core i5, no suitable GPU</td>
+<td>Demo and BM25 immediately; real inference with Qwen3 0.6B on CPU,
+short outputs</td>
+</tr>
+<tr class="even">
+<td>GTX 1650 Ti, 4 GB</td>
+<td>Start with 0.6B inference; cautiously test CUDA 4-bit with short
+context; use the server for full training</td>
+</tr>
+<tr class="odd">
+<td>RTX A6000</td>
+<td>Run one model at a time; LoRA or QLoRA, batch 1 initially, raise
+sequence length only after memory checks</td>
+</tr>
+<tr class="even">
+<td>Multiple A6000 GPUs</td>
+<td>Choose one with <code>CUDA_VISIBLE_DEVICES</code>; this release does
+not implement distributed training</td>
+</tr>
+</tbody>
+</table>
+<p>Weights alone require roughly two bytes per parameter at 16-bit
+precision or four bytes per parameter in float32. That excludes
+activations, KV cache, gradients, optimizer state, adapter parameters,
+quantization metadata and framework overhead. Do not size training
+memory from parameter-count arithmetic alone. 4-bit loading also does
+not make every tensor 4-bit.</p>
+<p>For a 4 GB laptop, avoid promising that all five models can train
+locally. The server-backend and laptop-desktop arrangement is the
+practical path for the full experiment.</p>
+<h2 id="command-line-use-and-reproducibility">13. Command-line use and
+reproducibility</h2>
+<p>Import:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli prepare /absolute/path/Dataset.xlsx <span class="dt">\</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--question</span> Question_OCR <span class="at">--answer</span> Answer_OCR <span class="at">--group</span> source_id</span></code></pre></div>
+<p>Copy the returned dataset ID into the JSON examples under
+<code>data/</code>. For indexing, a configuration can contain:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;dataset&quot;</span><span class="fu">:</span><span class="st">&quot;YOUR_DATASET_ID&quot;</span><span class="fu">,</span><span class="dt">&quot;method&quot;</span><span class="fu">:</span><span class="st">&quot;bm25&quot;</span><span class="fu">}</span></span></code></pre></div>
+<p>Save it as <code>index.json</code>, then run:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli index <span class="at">--config</span> index.json</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli train <span class="at">--config</span> data/train_config.example.json</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli train_all <span class="at">--config</span> data/train_config.example.json</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli chat <span class="at">--config</span> data/chat_config.example.json</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli compare <span class="at">--config</span> compare.json   <span class="co"># one question, several models/modes</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli benchmark <span class="at">--config</span> data/benchmark_config.example.json</span></code></pre></div>
+<p>The example files contain explicit placeholder IDs; edit them before
+execution. For <code>finetuned</code> or <code>rag_finetuned</code>, add
+<code>"adapter": "run_..."</code> to the chat config. A benchmark can
+pin adapters by model:</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;adapters&quot;</span><span class="fu">:{</span><span class="dt">&quot;qwen3_06b&quot;</span><span class="fu">:</span><span class="st">&quot;run_YOUR_ID&quot;</span><span class="fu">}}</span></span></code></pre></div>
+<p>A <code>compare</code> or <code>benchmark</code> config may give
+<code>"combos": [["qwen3_06b","raw"],["qwen3_4b","rag_finetuned"]]</code>
+instead of <code>models</code> × <code>modes</code>. Progress messages
+go to stderr, so stdout is always the JSON result and can be piped to
+other tools.</p>
+<p>CLI calls execute directly, without the server’s job lock. Do not run
+them concurrently with a UI training job on the same GPU. Keep the
+original file, dataset manifest, model revision, run manifest, report,
+<code>installed-environment-bnqa.txt</code>,
+<code>conda/environment-bnqa.lock.yml</code> and generated desktop
+package lock. GPU numerical determinism is not guaranteed across
+environments.</p>
+<h2 id="troubleshooting">14. Troubleshooting</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>No module named torch</code></td>
+<td>Run full setup and launch with that environment’s Python; demo needs
+no torch</td>
+</tr>
+<tr class="even">
+<td>Gemma HTTP 401/403</td>
+<td>Accept model terms with the correct account and run
+<code>hf auth login</code> on the backend machine</td>
+</tr>
+<tr class="odd">
+<td>CUDA unavailable</td>
+<td>Check <code>doctor</code>, selected GPU and driver; use the CPU
+wheel only for CPU mode</td>
+</tr>
+<tr class="even">
+<td>CUDA out of memory</td>
+<td>Reduce sequence/output length, use batch 1, reduce top-k, try QLoRA
+and a smaller checkpoint</td>
+</tr>
+<tr class="odd">
+<td>BF16 unsupported</td>
+<td>The code falls back to FP16 on CUDA; do not force BF16 on the GTX
+1650 Ti</td>
+</tr>
+<tr class="even">
+<td>Gemma: “Non-finite validation loss”</td>
+<td>Gemma overflows easily in FP16 (T4, GTX-class GPUs). Train Gemma on
+a BF16-capable GPU (A6000, L4, A100) or skip it</td>
+</tr>
+<tr class="odd">
+<td>No GPU on your computer</td>
+<td>Use <code>notebooks/train_on_cloud_gpu.ipynb</code> on Colab/Kaggle,
+download the workspace and open it locally with
+<code>BNQA_HOME</code></td>
+</tr>
+<tr class="even">
+<td>bitsandbytes kernel error</td>
+<td>Verify the pinned stack and GPU support; use native precision on
+A6000 or CPU fallback</td>
+</tr>
+<tr class="odd">
+<td>No usable training rows</td>
+<td>Review excluded IDs and increase sequence length, or curate complete
+smaller subproblems</td>
+</tr>
+<tr class="even">
+<td>Fewer than 3 groups</td>
+<td>Supply genuinely independent exams/sources; do not weaken grouping
+for convenience</td>
+</tr>
+<tr class="odd">
+<td>No adapter for selected model</td>
+<td>Complete training for that exact model and dataset; do not rename
+another adapter</td>
+</tr>
+<tr class="even">
+<td>RAG uses unrelated examples</td>
+<td>Inspect passages, try hybrid retrieval and tune top-k on validation
+data</td>
+</tr>
+<tr class="odd">
+<td>Answer is cut off</td>
+<td>Increase output budget while keeping total tokens within context
+limit</td>
+</tr>
+<tr class="even">
+<td>Blank loss chart</td>
+<td>No measured metrics yet, or choose a run with logs</td>
+</tr>
+<tr class="odd">
+<td>Native desktop fails on headless Linux</td>
+<td>Use the web interface through SSH; no server GUI is necessary</td>
+</tr>
+<tr class="even">
+<td>sentencepiece or torch fails to install on old Linux</td>
+<td>The pinned wheels need glibc ≥ 2.27. Remove
+<code>sentencepiece</code> from the pip section, add
+<code>sentencepiece</code> to the conda dependencies (conda-forge builds
+for older systems), recreate the environment; or use a newer OS
+image</td>
+</tr>
+<tr class="odd">
+<td><code>conda activate</code> does nothing or fails</td>
+<td>Run <code>conda init bash</code> (or
+<code>conda init powershell</code>) once and open a new terminal; on
+Windows use the Miniforge Prompt</td>
+</tr>
+<tr class="even">
+<td>Environment solve is slow</td>
+<td>Use conda 23.10+ (libmamba solver is the default) or
+<code>mamba env create -f …</code></td>
+</tr>
+<tr class="odd">
+<td><code>No module named bnqa</code></td>
+<td>Run commands from the project folder, with the <code>bnqa</code>
+environment active</td>
+</tr>
+<tr class="even">
+<td>Desktop cannot find Python</td>
+<td>Set <code>BNQA_CONDA_ENV</code> to your environment name, or
+<code>BNQA_PYTHON</code> to its python
+(<code>conda run -n bnqa python -c "import sys;print(sys.executable)"</code>)</td>
+</tr>
+<tr class="odd">
+<td>Port occupied</td>
+<td>Choose <code>--port 8766</code> and use that same port in your
+browser/tunnel</td>
+</tr>
+<tr class="even">
+<td>UI says another job is running</td>
+<td>Wait, or press Cancel in the Jobs panel; one job runs at a time</td>
+</tr>
+<tr class="odd">
+<td>First answer slow, later ones fast</td>
+<td>Expected: the first question loads the model; the warm worker keeps
+it loaded until a training/benchmark job or <strong>Free model
+memory</strong></td>
+</tr>
+<tr class="even">
+<td>Desktop window blank on Linux</td>
+<td>Start Electron with <code>--disable-gpu</code>; this affects virtual
+or GPU-less displays</td>
+</tr>
+<tr class="odd">
+<td>Run shows “interrupted”</td>
+<td>The process ended early (crash, out of memory, server restart);
+check the job log and start a new run</td>
+</tr>
+</tbody>
+</table>
+<h2 id="validation-scope-and-next-experiments">15. Validation scope and
+next experiments</h2>
+<p>The delivered automated suite covers Unicode handling, source-group
+isolation, deterministic splits, duplicate-question grouping, rejection
+audits, input formats including XLSX, index isolation, BM25 retrieval,
+answer-only masking with a test tokenizer, metric definitions,
+identifier validation, orchestration of all 20 combinations using a fake
+engine, missing-adapter reporting, HTTP origin/token checks and a demo
+import→index→query flow.</p>
+<p>Real tokenizers, five neural checkpoints, adapter training/reload,
+CUDA kernels, hybrid embeddings, browser rendering and native Electron
+packaging still require target-environment verification. The environment
+used to prepare this package had no PyTorch/model weights and no browser
+executable. No model benchmark numbers are presented as if these tests
+had occurred.</p>
+<p>After uploading the actual dataset, the next concrete sequence is:
+inspect schema and source groups; audit OCR and diagrams; run one real
+0.6B training/inference smoke test on your target machine; train all
+five; evaluate all 20 combinations; review math correctness; repeat
+promising settings with additional seeds. Keep the test partition fixed
+and untouched during tuning.</p>
+<h2 id="primary-references">16. Primary references</h2>
+<p>Official pages consulted for model identifiers, template support,
+training APIs and installation choices:</p>
+<ul>
+<li>Qwen3 0.6B: https://huggingface.co/Qwen/Qwen3-0.6B</li>
+<li>Qwen3 1.7B: https://huggingface.co/Qwen/Qwen3-1.7B</li>
+<li>Qwen3 4B: https://huggingface.co/Qwen/Qwen3-4B</li>
+<li>Qwen2.5 1.5B Instruct:
+https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct</li>
+<li>Gemma 3 1B IT: https://huggingface.co/google/gemma-3-1b-it</li>
+<li>Multilingual E5 small:
+https://huggingface.co/intfloat/multilingual-e5-small</li>
+<li>PEFT quantization guide:
+https://huggingface.co/docs/peft/developer_guides/quantization</li>
+<li>Transformers Trainer 4.56.2:
+https://huggingface.co/docs/transformers/v4.56.2/en/main_classes/trainer</li>
+<li>Official PyTorch previous-version installation commands:
+https://pytorch.org/get-started/previous-versions/</li>
+<li>Electron security guidance:
+https://www.electronjs.org/docs/latest/tutorial/security</li>
+</ul>
+<p>Model cards are maintained by their authors and may change. The
+software records downloaded checkpoint revisions where available.
+Confirm each model’s license and any redistribution conditions before
+distributing adapted weights.</p>
+</body>
+</html>

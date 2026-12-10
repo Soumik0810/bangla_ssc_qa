@@ -1,0 +1,11 @@
+{
+  "dataset": "REPLACE_WITH_IMPORTED_DATASET_ID",
+  "index": "REPLACE_WITH_INDEX_ID",
+  "question": "যদি 2x + 6 = 10 হয়, x এর মান কত?",
+  "combos": [["qwen3_06b", "raw"], ["qwen3_06b", "rag_finetuned"], ["qwen3_4b", "raw"], ["qwen3_4b", "rag_finetuned"]],
+  "device": "auto",
+  "quantization": "none",
+  "max_new_tokens": 512,
+  "context_limit": 4096,
+  "top_k": 3
+}

@@ -1,0 +1,10 @@
+# Target Python 3.10–3.12. Install torch separately for your CPU/CUDA runtime.
+transformers==4.56.2
+peft==0.17.1
+accelerate==1.10.1
+safetensors==0.6.2
+sentencepiece==0.2.1
+openpyxl==3.1.5
+numpy==2.2.6
+# Hybrid retrieval is optional, but included in the full setup.
+sentence-transformers==5.1.1

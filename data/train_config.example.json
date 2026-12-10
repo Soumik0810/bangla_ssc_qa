@@ -1,0 +1,14 @@
+{
+  "dataset": "REPLACE_WITH_IMPORTED_DATASET_ID",
+  "model": "qwen3_06b",
+  "device": "cuda",
+  "quantization": "4bit",
+  "epochs": 3,
+  "max_length": 1024,
+  "rank": 8,
+  "batch_size": 1,
+  "accumulation": 8,
+  "learning_rate": 0.0002,
+  "seed": 42,
+  "lora_targets": "attention"
+}

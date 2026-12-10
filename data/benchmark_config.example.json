@@ -1,0 +1,25 @@
+{
+  "dataset": "REPLACE_WITH_IMPORTED_DATASET_ID",
+  "index": "REPLACE_WITH_INDEX_ID",
+  "models": [
+    "qwen3_06b",
+    "gemma3_1b",
+    "qwen25_15b",
+    "qwen3_17b",
+    "qwen3_4b"
+  ],
+  "modes": [
+    "raw",
+    "finetuned",
+    "rag_raw",
+    "rag_finetuned"
+  ],
+  "device": "cuda",
+  "quantization": "4bit",
+  "max_new_tokens": 512,
+  "context_limit": 4096,
+  "top_k": 3,
+  "repetition_penalty": 1.1,
+  "seed": 42,
+  "limit": 0
+}

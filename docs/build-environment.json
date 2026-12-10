@@ -1,0 +1,19 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.18.44-fc-v50-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.8.0",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "safetensors": "0.6.2",
+    "tokenizers": "0.22.1",
+    "openpyxl": "3.1.5"
+  },
+  "node": "v22.22.2",
+  "electron": "44.5.0",
+  "electron_builder": "26.15.3",
+  "chromium_for_ui_test": "Playwright chromium-1194",
+  "gpu": null,
+  "cuda_note": "CPU-only sandbox. The PyPI CUDA wheel of torch was used with generated no-device stub libraries in place of the NVIDIA runtime (torch.cuda.is_available() == False); all tensor work ran on CPU code paths."
+}

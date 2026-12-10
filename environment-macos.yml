@@ -1,0 +1,21 @@
+# Bangla-English QA Lab: macOS environment (Apple silicon or Intel), CPU execution.
+# Create:  conda env create -f conda/environment-macos.yml
+# The app runs models on CPU on macOS; Apple GPU (MPS) acceleration is not implemented.
+name: bnqa
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - nodejs=22
+  - pip:
+    - torch==2.8.0
+    - transformers==4.56.2
+    - peft==0.17.1
+    - accelerate==1.10.1
+    - safetensors==0.6.2
+    - sentencepiece==0.2.1
+    - openpyxl==3.1.5
+    - numpy==2.2.6
+    - sentence-transformers==5.1.1

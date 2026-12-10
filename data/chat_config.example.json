@@ -1,0 +1,15 @@
+{
+  "dataset": "REPLACE_WITH_IMPORTED_DATASET_ID",
+  "index": "REPLACE_WITH_INDEX_ID",
+  "model": "qwen3_06b",
+  "mode": "rag_raw",
+  "question": "যদি 2x + 6 = 10 হয়, x কত?",
+  "device": "cpu",
+  "quantization": "none",
+  "max_new_tokens": 256,
+  "context_limit": 2048,
+  "top_k": 3,
+  "temperature": 0,
+  "repetition_penalty": 1.1,
+  "seed": 42
+}

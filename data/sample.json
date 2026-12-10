@@ -1,0 +1,272 @@
+[
+  {
+    "id": "sample_01",
+    "Question_OCR": "যদি 2x + 3 = 7 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 3 বিয়োগ করলে, 2x = 4। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 2।",
+    "source_id": "illustration_00",
+    "Question_Image": "illustration_00_Q01.png",
+    "Answer_Image": "",
+    "final_answer": "2"
+  },
+  {
+    "id": "sample_02",
+    "Question_OCR": "Solve কর: 2x + 4 = 10. x কত?",
+    "Answer_OCR": "প্রথমে 4 subtract করি: 2x = 6. Then divide by 2, তাই x = 3।",
+    "source_id": "illustration_00",
+    "Question_Image": "illustration_00_Q02.png",
+    "Answer_Image": "",
+    "final_answer": "3"
+  },
+  {
+    "id": "sample_03",
+    "Question_OCR": "If 2x + 5 = 13, find x.",
+    "Answer_OCR": "Subtract 5 from both sides: 2x = 8. Divide by 2: x = 4.",
+    "source_id": "illustration_01",
+    "Question_Image": "illustration_01_Q03.png",
+    "Answer_Image": "",
+    "final_answer": "4"
+  },
+  {
+    "id": "sample_04",
+    "Question_OCR": "যদি 2x + 6 = 16 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 6 বিয়োগ করলে, 2x = 10। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 5।",
+    "source_id": "illustration_01",
+    "Question_Image": "illustration_01_Q04.png",
+    "Answer_Image": "",
+    "final_answer": "5"
+  },
+  {
+    "id": "sample_05",
+    "Question_OCR": "Solve কর: 2x + 7 = 19. x কত?",
+    "Answer_OCR": "প্রথমে 7 subtract করি: 2x = 12. Then divide by 2, তাই x = 6।",
+    "source_id": "illustration_02",
+    "Question_Image": "illustration_02_Q05.png",
+    "Answer_Image": "",
+    "final_answer": "6"
+  },
+  {
+    "id": "sample_06",
+    "Question_OCR": "If 2x + 8 = 22, find x.",
+    "Answer_OCR": "Subtract 8 from both sides: 2x = 14. Divide by 2: x = 7.",
+    "source_id": "illustration_02",
+    "Question_Image": "illustration_02_Q06.png",
+    "Answer_Image": "",
+    "final_answer": "7"
+  },
+  {
+    "id": "sample_07",
+    "Question_OCR": "যদি 2x + 9 = 11 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 9 বিয়োগ করলে, 2x = 2। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 1।",
+    "source_id": "illustration_03",
+    "Question_Image": "illustration_03_Q07.png",
+    "Answer_Image": "",
+    "final_answer": "1"
+  },
+  {
+    "id": "sample_08",
+    "Question_OCR": "Solve কর: 2x + 10 = 14. x কত?",
+    "Answer_OCR": "প্রথমে 10 subtract করি: 2x = 4. Then divide by 2, তাই x = 2।",
+    "source_id": "illustration_03",
+    "Question_Image": "illustration_03_Q08.png",
+    "Answer_Image": "",
+    "final_answer": "2"
+  },
+  {
+    "id": "sample_09",
+    "Question_OCR": "If 2x + 11 = 17, find x.",
+    "Answer_OCR": "Subtract 11 from both sides: 2x = 6. Divide by 2: x = 3.",
+    "source_id": "illustration_04",
+    "Question_Image": "illustration_04_Q09.png",
+    "Answer_Image": "",
+    "final_answer": "3"
+  },
+  {
+    "id": "sample_10",
+    "Question_OCR": "যদি 2x + 12 = 20 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 12 বিয়োগ করলে, 2x = 8। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 4।",
+    "source_id": "illustration_04",
+    "Question_Image": "illustration_04_Q10.png",
+    "Answer_Image": "",
+    "final_answer": "4"
+  },
+  {
+    "id": "sample_11",
+    "Question_OCR": "Solve কর: 2x + 13 = 23. x কত?",
+    "Answer_OCR": "প্রথমে 13 subtract করি: 2x = 10. Then divide by 2, তাই x = 5।",
+    "source_id": "illustration_05",
+    "Question_Image": "illustration_05_Q11.png",
+    "Answer_Image": "",
+    "final_answer": "5"
+  },
+  {
+    "id": "sample_12",
+    "Question_OCR": "If 2x + 14 = 26, find x.",
+    "Answer_OCR": "Subtract 14 from both sides: 2x = 12. Divide by 2: x = 6.",
+    "source_id": "illustration_05",
+    "Question_Image": "illustration_05_Q12.png",
+    "Answer_Image": "",
+    "final_answer": "6"
+  },
+  {
+    "id": "sample_13",
+    "Question_OCR": "যদি 2x + 15 = 29 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 15 বিয়োগ করলে, 2x = 14। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 7।",
+    "source_id": "illustration_06",
+    "Question_Image": "illustration_06_Q13.png",
+    "Answer_Image": "",
+    "final_answer": "7"
+  },
+  {
+    "id": "sample_14",
+    "Question_OCR": "Solve কর: 2x + 16 = 18. x কত?",
+    "Answer_OCR": "প্রথমে 16 subtract করি: 2x = 2. Then divide by 2, তাই x = 1।",
+    "source_id": "illustration_06",
+    "Question_Image": "illustration_06_Q14.png",
+    "Answer_Image": "",
+    "final_answer": "1"
+  },
+  {
+    "id": "sample_15",
+    "Question_OCR": "If 2x + 17 = 21, find x.",
+    "Answer_OCR": "Subtract 17 from both sides: 2x = 4. Divide by 2: x = 2.",
+    "source_id": "illustration_07",
+    "Question_Image": "illustration_07_Q15.png",
+    "Answer_Image": "",
+    "final_answer": "2"
+  },
+  {
+    "id": "sample_16",
+    "Question_OCR": "যদি 2x + 18 = 24 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 18 বিয়োগ করলে, 2x = 6। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 3।",
+    "source_id": "illustration_07",
+    "Question_Image": "illustration_07_Q16.png",
+    "Answer_Image": "",
+    "final_answer": "3"
+  },
+  {
+    "id": "sample_17",
+    "Question_OCR": "Solve কর: 2x + 19 = 27. x কত?",
+    "Answer_OCR": "প্রথমে 19 subtract করি: 2x = 8. Then divide by 2, তাই x = 4।",
+    "source_id": "illustration_08",
+    "Question_Image": "illustration_08_Q17.png",
+    "Answer_Image": "",
+    "final_answer": "4"
+  },
+  {
+    "id": "sample_18",
+    "Question_OCR": "If 2x + 20 = 30, find x.",
+    "Answer_OCR": "Subtract 20 from both sides: 2x = 10. Divide by 2: x = 5.",
+    "source_id": "illustration_08",
+    "Question_Image": "illustration_08_Q18.png",
+    "Answer_Image": "",
+    "final_answer": "5"
+  },
+  {
+    "id": "sample_19",
+    "Question_OCR": "যদি 2x + 21 = 33 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 21 বিয়োগ করলে, 2x = 12। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 6।",
+    "source_id": "illustration_09",
+    "Question_Image": "illustration_09_Q19.png",
+    "Answer_Image": "",
+    "final_answer": "6"
+  },
+  {
+    "id": "sample_20",
+    "Question_OCR": "Solve কর: 2x + 22 = 36. x কত?",
+    "Answer_OCR": "প্রথমে 22 subtract করি: 2x = 14. Then divide by 2, তাই x = 7।",
+    "source_id": "illustration_09",
+    "Question_Image": "illustration_09_Q20.png",
+    "Answer_Image": "",
+    "final_answer": "7"
+  },
+  {
+    "id": "sample_21",
+    "Question_OCR": "If 2x + 23 = 25, find x.",
+    "Answer_OCR": "Subtract 23 from both sides: 2x = 2. Divide by 2: x = 1.",
+    "source_id": "illustration_10",
+    "Question_Image": "illustration_10_Q21.png",
+    "Answer_Image": "",
+    "final_answer": "1"
+  },
+  {
+    "id": "sample_22",
+    "Question_OCR": "যদি 2x + 24 = 28 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 24 বিয়োগ করলে, 2x = 4। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 2।",
+    "source_id": "illustration_10",
+    "Question_Image": "illustration_10_Q22.png",
+    "Answer_Image": "",
+    "final_answer": "2"
+  },
+  {
+    "id": "sample_23",
+    "Question_OCR": "Solve কর: 2x + 25 = 31. x কত?",
+    "Answer_OCR": "প্রথমে 25 subtract করি: 2x = 6. Then divide by 2, তাই x = 3।",
+    "source_id": "illustration_11",
+    "Question_Image": "illustration_11_Q23.png",
+    "Answer_Image": "",
+    "final_answer": "3"
+  },
+  {
+    "id": "sample_24",
+    "Question_OCR": "If 2x + 26 = 34, find x.",
+    "Answer_OCR": "Subtract 26 from both sides: 2x = 8. Divide by 2: x = 4.",
+    "source_id": "illustration_11",
+    "Question_Image": "illustration_11_Q24.png",
+    "Answer_Image": "",
+    "final_answer": "4"
+  },
+  {
+    "id": "sample_25",
+    "Question_OCR": "যদি 2x + 27 = 37 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 27 বিয়োগ করলে, 2x = 10। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 5।",
+    "source_id": "illustration_12",
+    "Question_Image": "illustration_12_Q25.png",
+    "Answer_Image": "",
+    "final_answer": "5"
+  },
+  {
+    "id": "sample_26",
+    "Question_OCR": "Solve কর: 2x + 28 = 40. x কত?",
+    "Answer_OCR": "প্রথমে 28 subtract করি: 2x = 12. Then divide by 2, তাই x = 6।",
+    "source_id": "illustration_12",
+    "Question_Image": "illustration_12_Q26.png",
+    "Answer_Image": "",
+    "final_answer": "6"
+  },
+  {
+    "id": "sample_27",
+    "Question_OCR": "If 2x + 29 = 43, find x.",
+    "Answer_OCR": "Subtract 29 from both sides: 2x = 14. Divide by 2: x = 7.",
+    "source_id": "illustration_13",
+    "Question_Image": "illustration_13_Q27.png",
+    "Answer_Image": "",
+    "final_answer": "7"
+  },
+  {
+    "id": "sample_28",
+    "Question_OCR": "যদি 2x + 30 = 32 হয়, x এর মান নির্ণয় কর।",
+    "Answer_OCR": "উভয় পাশ থেকে 30 বিয়োগ করলে, 2x = 2। উভয় পাশকে 2 দিয়ে ভাগ করলে x = 1।",
+    "source_id": "illustration_13",
+    "Question_Image": "illustration_13_Q28.png",
+    "Answer_Image": "",
+    "final_answer": "1"
+  },
+  {
+    "id": "sample_29",
+    "Question_OCR": "Solve কর: 2x + 31 = 35. x কত?",
+    "Answer_OCR": "প্রথমে 31 subtract করি: 2x = 4. Then divide by 2, তাই x = 2।",
+    "source_id": "illustration_14",
+    "Question_Image": "illustration_14_Q29.png",
+    "Answer_Image": "",
+    "final_answer": "2"
+  },
+  {
+    "id": "sample_30",
+    "Question_OCR": "If 2x + 32 = 38, find x.",
+    "Answer_OCR": "Subtract 32 from both sides: 2x = 6. Divide by 2: x = 3.",
+    "source_id": "illustration_14",
+    "Question_Image": "illustration_14_Q30.png",
+    "Answer_Image": "",
+    "final_answer": "3"
+  }
+]

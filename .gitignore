@@ -1,0 +1,8 @@
+workspace/
+__pycache__/
+*.pyc
+desktop/node_modules/
+desktop/dist/
+# Environment records are useful to commit; remove these lines to ignore them
+# installed-environment-*.txt
+# conda/*.lock.yml

@@ -1,0 +1,2349 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bangla-English QA Lab ��� Step-by-Step User Manual (conda
+edition)</title>
+<style>
+:root{--ink:#10312b;--muted:#56706a;--line:#d6e1db;--teal:#0e6a5a;--soft:#eaf3ef;--paper:#f6f8f7}
+body{font:16px/1.7 "Segoe UI","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;color:var(--ink);margin:0;background:#fff}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:48px;max-width:1240px;margin:auto;padding:32px 24px}
+nav#TOC{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:13.5px;border-right:1px solid var(--line);padding-right:18px}
+nav#TOC ul{list-style:none;padding-left:12px;margin:0}nav#TOC>ul{padding-left:0}nav#TOC li{margin:3px 0}
+nav#TOC a{color:var(--muted);text-decoration:none}nav#TOC a:hover{color:var(--teal);text-decoration:underline}
+nav#TOC::before{content:"Contents";display:block;font-weight:700;color:var(--ink);margin-bottom:8px;font-size:15px}
+main{max-width:820px;min-width:0}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.5px;margin:0 0 6px}
+h1+p{color:var(--muted);margin-top:0}
+h2{font-size:25px;margin:48px 0 12px;padding-top:12px;border-top:2px solid var(--teal)}
+h3{font-size:19px;margin:30px 0 8px}
+a{color:var(--teal)}
+p,li{max-width:78ch}li{margin:4px 0}
+code{font:14px ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--teal);padding:12px 14px;border-radius:6px;overflow-x:auto}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}nav#TOC{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}}
+@media print{.wrap{display:block}nav#TOC{position:static;border:0;max-height:none}h2{break-before:page}pre,table{break-inside:avoid}a{color:inherit}}
+</style>
+</head><body><div class="wrap">
+<nav id="TOC" aria-label="Contents"><ul>
+<li><a
+href="#bangla-english-qa-lab--step-by-step-user-manual-conda-edition"
+id="toc-bangla-english-qa-lab--step-by-step-user-manual-conda-edition">Bangla-English
+QA Lab — Step-by-Step User Manual (conda edition)</a>
+<ul>
+<li><a href="#1-introduction" id="toc-1-introduction">1.
+Introduction</a></li>
+<li><a href="#2-before-you-start" id="toc-2-before-you-start">2. Before
+you start</a></li>
+<li><a href="#3-installation-with-conda"
+id="toc-3-installation-with-conda">3. Installation with conda</a></li>
+<li><a href="#4-preparing-your-dataset"
+id="toc-4-preparing-your-dataset">4. Preparing your dataset</a></li>
+<li><a href="#5-starting-the-application"
+id="toc-5-starting-the-application">5. Starting the application</a></li>
+<li><a href="#6-step-1--import-your-data-data-tab"
+id="toc-6-step-1--import-your-data-data-tab">6. Step 1 — Import your
+data (Data tab)</a></li>
+<li><a href="#7-step-2--build-the-retrieval-index-data-tab"
+id="toc-7-step-2--build-the-retrieval-index-data-tab">7. Step 2 — Build
+the retrieval index (Data tab)</a></li>
+<li><a href="#8-step-3--fine-tune-models-train-tab"
+id="toc-8-step-3--fine-tune-models-train-tab">8. Step 3 — Fine-tune
+models (Train tab)</a></li>
+<li><a href="#9-step-4--ask-questions-ask-tab"
+id="toc-9-step-4--ask-questions-ask-tab">9. Step 4 — Ask questions (Ask
+tab)</a></li>
+<li><a href="#10-step-5--benchmark-on-held-out-questions-benchmark-tab"
+id="toc-10-step-5--benchmark-on-held-out-questions-benchmark-tab">10.
+Step 5 — Benchmark on held-out questions (Benchmark tab)</a></li>
+<li><a href="#11-training-on-a-cloud-gpu-colab-or-kaggle"
+id="toc-11-training-on-a-cloud-gpu-colab-or-kaggle">11. Training on a
+cloud GPU (Colab or Kaggle)</a></li>
+<li><a href="#12-recommended-experiment-protocol"
+id="toc-12-recommended-experiment-protocol">12. Recommended experiment
+protocol</a></li>
+<li><a href="#13-command-line-reference"
+id="toc-13-command-line-reference">13. Command-line reference</a></li>
+<li><a href="#14-where-results-are-stored"
+id="toc-14-where-results-are-stored">14. Where results are
+stored</a></li>
+<li><a href="#15-configuration" id="toc-15-configuration">15.
+Configuration</a></li>
+<li><a href="#16-troubleshooting" id="toc-16-troubleshooting">16.
+Troubleshooting</a></li>
+<li><a href="#17-limitations" id="toc-17-limitations">17.
+Limitations</a></li>
+<li><a href="#18-verification-status"
+id="toc-18-verification-status">18. Verification status</a></li>
+<li><a href="#19-glossary" id="toc-19-glossary">19. Glossary</a></li>
+</ul></li>
+</ul></nav>
+<main><h1
+id="bangla-english-qa-lab--step-by-step-user-manual-conda-edition">Bangla-English
+QA Lab — Step-by-Step User Manual (conda edition)</h1>
+<p>Version 1.2 · conda edition · September 2026</p>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>Bangla-English QA Lab is a local application for training and
+comparing small language models on question–answer data written in
+Bangla, English, or a mix of both. It was designed for worked
+mathematics solutions with OCR text, but works with any question–answer
+pairs.</p>
+<p>The application lets you:</p>
+<ul>
+<li>import a question–answer file and split it into training, validation
+and test sets without leaking an exam across sets;</li>
+<li>fine-tune eight small open models (Qwen, Gemma, Llama, Phi, Mistral)
+with LoRA or QLoRA;</li>
+<li>answer questions in four modes: <strong>Raw</strong>,
+<strong>Fine-tuned</strong>, <strong>RAG + raw</strong> and <strong>RAG
++ fine-tuned</strong>;</li>
+<li>compare one question across any combination of models and modes,
+side by side;</li>
+<li>benchmark up to all 32 model–mode combinations on held-out
+questions, with mathematically checked answers and confidence
+intervals;</li>
+<li>read <strong>key takeaways</strong> computed from your own
+measurements at every stage, and export reports.</li>
+</ul>
+<p>The same Python backend powers a <strong>web app</strong> (in your
+browser) and a <strong>desktop app</strong> (Electron). Your data and
+results stay on the computer running the backend.</p>
+<h3 id="11-the-eight-models">1.1 The eight models</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Hugging Face model</th>
+<th>Size</th>
+<th>Family</th>
+<th>Licence</th>
+<th>Memory 16-bit / 4-bit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>qwen3_06b</code></td>
+<td>Qwen/Qwen3-0.6B</td>
+<td>0.6B</td>
+<td>Qwen3</td>
+<td>Apache-2.0</td>
+<td>2.1 / 1.2 GB</td>
+</tr>
+<tr class="even">
+<td><code>gemma3_1b</code></td>
+<td>google/gemma-3-1b-it</td>
+<td>1B</td>
+<td>Gemma 3</td>
+<td>Gemma terms (gated download)</td>
+<td>3.0 / 1.6 GB</td>
+</tr>
+<tr class="odd">
+<td><code>qwen25_15b</code></td>
+<td>Qwen/Qwen2.5-1.5B-Instruct</td>
+<td>1.5B</td>
+<td>Qwen2.5</td>
+<td>Apache-2.0</td>
+<td>4.1 / 1.9 GB</td>
+</tr>
+<tr class="even">
+<td><code>qwen3_17b</code></td>
+<td>Qwen/Qwen3-1.7B</td>
+<td>1.7B</td>
+<td>Qwen3</td>
+<td>Apache-2.0</td>
+<td>4.5 / 2.1 GB</td>
+</tr>
+<tr class="odd">
+<td><code>llama32_3b</code></td>
+<td>meta-llama/Llama-3.2-3B-Instruct</td>
+<td>3.2B</td>
+<td>Llama 3.2</td>
+<td>Llama 3.2 Community License (gated download)</td>
+<td>7.8 / 3.2 GB</td>
+</tr>
+<tr class="even">
+<td><code>phi4_mini</code></td>
+<td>microsoft/Phi-4-mini-instruct</td>
+<td>3.8B</td>
+<td>Phi-4 (Phi-3 architecture)</td>
+<td>MIT</td>
+<td>9.2 / 3.6 GB</td>
+</tr>
+<tr class="odd">
+<td><code>qwen3_4b</code></td>
+<td>Qwen/Qwen3-4B</td>
+<td>4B</td>
+<td>Qwen3</td>
+<td>Apache-2.0</td>
+<td>9.6 / 3.8 GB</td>
+</tr>
+<tr class="even">
+<td><code>mistral_7b</code></td>
+<td>mistralai/Mistral-7B-Instruct-v0.3</td>
+<td>7.2B</td>
+<td>Mistral</td>
+<td>Apache-2.0</td>
+<td>16.6 / 6.2 GB</td>
+</tr>
+</tbody>
+</table>
+<p>The memory column is the approximate size of the weights for
+answering questions; training needs more (Section 2.1). The app shows
+these figures next to the model selectors. Qwen3 models run in
+non-thinking mode, so they answer directly without a hidden reasoning
+block. Llama and Gemma need a one-time licence acceptance (Section 3.8).
+Check each licence yourself before publishing results or models.</p>
+<h3 id="12-the-four-answer-modes">1.2 The four answer modes</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>What happens</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raw</td>
+<td>The published instruction model answers as downloaded.</td>
+<td>Nothing extra</td>
+</tr>
+<tr class="even">
+<td>Fine-tuned</td>
+<td>The model answers with a LoRA adapter trained on your data.</td>
+<td>A completed training run for that model and dataset</td>
+</tr>
+<tr class="odd">
+<td>RAG + raw</td>
+<td>Similar solved questions from your training set are retrieved and
+placed in the prompt; the raw model answers.</td>
+<td>A RAG index</td>
+</tr>
+<tr class="even">
+<td>RAG + fine-tuned</td>
+<td>Retrieval plus your trained adapter.</td>
+<td>A training run and a RAG index</td>
+</tr>
+</tbody>
+</table>
+<p>"Raw" means the instruction-tuned checkpoint without adaptation to
+your data, not an untrained base model.</p>
+<h3 id="13-how-the-pieces-fit-together">1.3 How the pieces fit
+together</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Location</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data import and splitting</td>
+<td><code>bnqa/data.py</code></td>
+<td>Reads files, normalises Unicode, removes duplicates, creates grouped
+splits</td>
+</tr>
+<tr class="even">
+<td>Retrieval</td>
+<td><code>bnqa/retrieval.py</code></td>
+<td>BM25 or hybrid (BM25 + multilingual embeddings) search over training
+rows</td>
+</tr>
+<tr class="odd">
+<td>Training</td>
+<td><code>bnqa/train.py</code></td>
+<td>LoRA/QLoRA fine-tuning with validation, progress and takeaways</td>
+</tr>
+<tr class="even">
+<td>Model engine</td>
+<td><code>bnqa/engine.py</code></td>
+<td>Loads models and adapters, builds prompts, generates answers</td>
+</tr>
+<tr class="odd">
+<td>Workflows</td>
+<td><code>bnqa/workflow.py</code></td>
+<td>Single answers, comparisons, benchmarks and reports</td>
+</tr>
+<tr class="even">
+<td>Takeaways</td>
+<td><code>bnqa/insights.py</code></td>
+<td>Turns measurements into key takeaways</td>
+</tr>
+<tr class="odd">
+<td>Local server</td>
+<td><code>bnqa/server.py</code></td>
+<td>Web API, job queue, persistent inference worker</td>
+</tr>
+<tr class="even">
+<td>Web app</td>
+<td><code>web/</code></td>
+<td>Browser interface</td>
+</tr>
+<tr class="odd">
+<td>Desktop app</td>
+<td><code>desktop/</code></td>
+<td>Electron window around the same interface</td>
+</tr>
+<tr class="even">
+<td>Cloud notebook</td>
+<td><code>notebooks/train_on_cloud_gpu.ipynb</code></td>
+<td>Train and benchmark on Colab or Kaggle GPUs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-before-you-start">2. Before you start</h2>
+<h3 id="21-hardware">2.1 Hardware</h3>
+<p>These are starting points, not measured guarantees. Memory use
+depends on sequence length, output length, batch size and retrieval
+context.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Hardware</th>
+<th>What is practical</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Laptop or desktop without a suitable GPU</td>
+<td>Demo mode, data import, BM25 retrieval, and slow CPU inference with
+Qwen3 0.6B. Use the cloud notebook or a GPU server for training.</td>
+</tr>
+<tr class="even">
+<td>GPU with about 4–8 GB memory</td>
+<td>Inference with the models up to about 4B in 4-bit; 4-bit QLoRA
+training of the smaller models with short sequences.</td>
+</tr>
+<tr class="odd">
+<td>GPU with 16 GB (for example a T4)</td>
+<td>4-bit QLoRA training of all eight models, one at a time. Mistral 7B
+needs 4-bit here. Gemma may need a BF16-capable GPU (see
+Troubleshooting).</td>
+</tr>
+<tr class="even">
+<td>GPU with 24–48 GB</td>
+<td>Native-precision LoRA for the models up to 4B, QLoRA for all; longer
+sequences.</td>
+</tr>
+<tr class="odd">
+<td>Several GPUs</td>
+<td>The job queue runs one job per GPU in parallel, for example four
+models training at once on four GPUs. A single job can also use several
+GPUs (<strong>GPUs per job</strong>), which splits a large model's
+layers across them. <code>BNQA_GPUS=0,1</code> limits the app to chosen
+GPUs.</td>
+</tr>
+</tbody>
+</table>
+<p>As a rough rule, model weights alone take about 2 bytes per parameter
+at 16-bit precision and about 0.5–0.7 bytes per parameter in 4-bit.
+Training needs more memory than the weights: activations, adapter
+gradients and optimizer state come on top.</p>
+<h3 id="22-software">2.2 Software</h3>
+<ul>
+<li>Miniforge, Miniconda or Anaconda (conda 23.10 or newer recommended).
+Conda provides Python 3.11.</li>
+<li>For NVIDIA GPUs: a recent NVIDIA driver compatible with CUDA 12.6
+wheels. The setup script does not install drivers.</li>
+<li>For the desktop app: nothing extra. Node.js 22 comes with the conda
+environment.</li>
+<li>Internet access on first use to download models from Hugging Face,
+unless you provide local model folders (Section 15.2).</li>
+<li>A Hugging Face account for Gemma (Section 3.8).</li>
+</ul>
+<h3 id="23-package-contents">2.3 Package contents</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>bnqa/</code></td>
+<td>Python backend</td>
+</tr>
+<tr class="even">
+<td><code>web/</code></td>
+<td>Web interface</td>
+</tr>
+<tr class="odd">
+<td><code>desktop/</code></td>
+<td>Desktop app source</td>
+</tr>
+<tr class="even">
+<td><code>notebooks/</code></td>
+<td>Cloud GPU notebook</td>
+</tr>
+<tr class="odd">
+<td><code>data/</code></td>
+<td>30-row illustrative sample and example configuration files</td>
+</tr>
+<tr class="even">
+<td><code>conda/</code></td>
+<td>Conda environment files (CUDA, CPU, macOS, demo)</td>
+</tr>
+<tr class="odd">
+<td><code>scripts/</code></td>
+<td>Conda setup and launch scripts</td>
+</tr>
+<tr class="even">
+<td><code>tests/</code></td>
+<td>Automated tests</td>
+</tr>
+<tr class="odd">
+<td><code>docs/</code></td>
+<td>Implementation guide, validation record, screenshots</td>
+</tr>
+<tr class="even">
+<td><code>requirements.txt</code>,
+<code>requirements-cuda.txt</code></td>
+<td>The same pins for pip-only use (cloud notebook)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-installation-with-conda">3. Installation with conda</h2>
+<p>This edition installs everything into a <strong>conda
+environment</strong>. Conda supplies Python 3.11 and Node.js 22 (for the
+desktop app). Inside the environment, pip installs the exact pinned
+machine-learning stack: PyTorch 2.8.0, Transformers 4.56.2, PEFT 0.17.1,
+Accelerate 1.10.1 and the others. PyTorch's official wheels are used
+because PyTorch no longer publishes new releases to its own conda
+channel. Nothing is installed system-wide and no administrator rights
+are needed.</p>
+<h3 id="31-unpack-the-package">3.1 Unpack the package</h3>
+<ol type="1">
+<li>Extract the zip file to a folder you own, for example
+<code>~/bangla_qa_lab</code> or
+<code>C:\Users\you\bangla_qa_lab</code>.</li>
+<li>Open a terminal in that folder (on Windows, the <strong>Miniforge
+Prompt</strong>; see 3.2). All commands below are run from there.</li>
+</ol>
+<h3 id="32-install-conda">3.2 Install conda</h3>
+<ol type="1">
+<li>Download <strong>Miniforge</strong> from <a
+href="https://conda-forge.org/download/">https://conda-forge.org/download/</a>
+and run the installer for your system. Miniforge uses the free
+conda-forge channel by default. Miniconda or Anaconda also work, because
+the environment files select conda-forge explicitly.</li>
+<li>Linux and macOS: when asked, allow the installer to initialise your
+shell. Otherwise run <code>~/miniforge3/bin/conda init</code>
+afterwards.</li>
+<li>Windows: use the <strong>Miniforge Prompt</strong> from the Start
+menu, or run <code>conda init powershell</code> once to use conda in any
+PowerShell window.</li>
+<li>Open a new terminal and check:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> <span class="at">--version</span></span></code></pre></div>
+<p>Conda 23.10 or newer is recommended, because it uses the fast
+libmamba solver by default.</p>
+<h3 id="33-choose-an-environment-file">3.3 Choose an environment
+file</h3>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Use it for</th>
+<th>PyTorch build</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>conda/environment-cuda.yml</code></td>
+<td>Linux or Windows with an NVIDIA GPU</td>
+<td>2.8.0 for CUDA 12.6, plus bitsandbytes for 4-bit QLoRA</td>
+</tr>
+<tr class="even">
+<td><code>conda/environment-cpu.yml</code></td>
+<td>Linux or Windows without a suitable GPU</td>
+<td>2.8.0 CPU build</td>
+</tr>
+<tr class="odd">
+<td><code>conda/environment-macos.yml</code></td>
+<td>macOS (Apple silicon or Intel)</td>
+<td>2.8.0 (runs on CPU in this app)</td>
+</tr>
+<tr class="even">
+<td><code>conda/environment-demo.yml</code></td>
+<td>Demo mode and data preparation only</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>The first three create an environment named <code>bnqa</code>; the
+demo file creates <code>bnqa-demo</code>. On GPU machines the CUDA
+runtime ships inside the PyTorch wheel. You need only an NVIDIA driver
+that supports CUDA 12.6: no system CUDA toolkit and no conda
+<code>cudatoolkit</code> package.</p>
+<h3 id="34-create-the-environment-on-linux">3.4 Create the environment
+on Linux</h3>
+<ol type="1">
+<li>Run the setup script with <code>cuda</code> or
+<code>cpu</code>:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/conda_setup.sh cuda</span></code></pre></div>
+<p>The script:</p>
+<ul>
+<li>creates the <code>bnqa</code> environment from the matching file, or
+updates it with <code>--prune</code> if it already exists;</li>
+<li>checks the installed packages with <code>pip check</code>;</li>
+<li>runs the system check (<code>doctor</code>);</li>
+<li>records <code>installed-environment-bnqa.txt</code> (exact pip
+versions) and <code>conda/environment-bnqa.lock.yml</code> (exact conda
+versions) for reproducibility.</li>
+</ul>
+<ol start="2" type="1">
+<li>Activate the environment. Do this in every new terminal before using
+the app:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span></code></pre></div>
+<ol start="3" type="1">
+<li>Confirm the system check result (Section 3.7).</li>
+</ol>
+<p>The same environment can be created by hand with
+<code>conda env create -f conda/environment-cuda.yml</code>.</p>
+<h3 id="35-create-the-environment-on-windows">3.5 Create the environment
+on Windows</h3>
+<ol type="1">
+<li>Open the <strong>Miniforge Prompt</strong> (or PowerShell after
+<code>conda init powershell</code>) in the project folder.</li>
+<li>Run the setup script with <code>cuda</code> or
+<code>cpu</code>:</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>powershell <span class="op">-</span>ExecutionPolicy Bypass <span class="op">-</span>File scripts\conda_setup<span class="op">.</span><span class="fu">ps1</span> <span class="op">-</span>Profile cuda</span></code></pre></div>
+<ol start="3" type="1">
+<li>Activate the environment:</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>conda activate bnqa</span></code></pre></div>
+<p>If your organisation blocks PowerShell scripts, run
+<code>conda env create -f conda\environment-cuda.yml</code> instead.</p>
+<h3 id="36-create-the-environment-on-macos">3.6 Create the environment
+on macOS</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/conda_setup.sh macos</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span></code></pre></div>
+<p>The app runs on CPU on macOS; Apple GPU (MPS) acceleration is not
+implemented. macOS has not been tested; treat it as best effort.</p>
+<h3 id="37-verify-the-installation">3.7 Verify the installation</h3>
+<ol type="1">
+<li>With the environment active, run the system check:</li>
+</ol>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli doctor</span></code></pre></div>
+<ol start="2" type="1">
+<li>Check the output:
+<ul>
+<li><code>conda_env</code> shows <code>bnqa</code>, and
+<code>python_executable</code> points inside the environment;</li>
+<li>every package under <code>packages</code> is <code>true</code>
+(<code>bitsandbytes</code> only matters for 4-bit on CUDA;
+<code>sentence_transformers</code> only for hybrid retrieval);</li>
+<li>on a GPU machine, <code>cuda_available</code> is <code>true</code>
+and <code>gpus</code> lists your GPU and its memory;</li>
+<li><code>workspace</code> shows where datasets, adapters and reports
+will be saved.</li>
+</ul></li>
+<li>Optionally run the automated tests:</li>
+</ol>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests <span class="at">-v</span></span></code></pre></div>
+<p>Five real-model tests are skipped unless you configure test models
+(Section 16.3). All others should pass.</p>
+<h3 id="38-gemma-and-llama-access-optional">3.8 Gemma and Llama access
+(optional)</h3>
+<p>Gemma and Llama are gated models. To use them:</p>
+<ol type="1">
+<li>Sign in at huggingface.co and open the pages for
+<code>google/gemma-3-1b-it</code> and
+<code>meta-llama/Llama-3.2-3B-Instruct</code>.</li>
+<li>Accept each licence. Llama requests are reviewed by Meta; access is
+usually granted within minutes to hours.</li>
+<li>On the machine running the backend, with the environment active, log
+in:</li>
+</ol>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">hf</span> auth login</span></code></pre></div>
+<ol start="4" type="1">
+<li>Paste an access token with read permission. Alternatively set
+<code>HF_TOKEN</code> in the environment.</li>
+</ol>
+<p><code>python -m bnqa.cli doctor</code> reports whether a token is
+set. Without access, every step with that model fails with an access
+error (HTTP 401 or 403) while the other models work normally.</p>
+<h3 id="39-desktop-app-optional">3.9 Desktop app (optional)</h3>
+<p>Node.js is already in the <code>bnqa</code> environment.</p>
+<ol type="1">
+<li>Start the desktop app with the launch script. On first use it
+installs the desktop dependencies automatically:</li>
+</ol>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/start_desktop.sh</span></code></pre></div>
+<p>On Windows:
+<code>powershell -ExecutionPolicy Bypass -File scripts\start_desktop.ps1</code>.</p>
+<ol start="2" type="1">
+<li>Optional installation check. With the environment active, it starts
+the app, waits for the backend, saves a screenshot to your temporary
+folder and exits:</li>
+</ol>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> desktop</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run smoke</span></code></pre></div>
+<p>A line starting with <code>SMOKE_OK</code> means the desktop app
+works.</p>
+<p>The desktop app finds the backend's Python by itself. If
+<code>BNQA_PYTHON</code> is not set, it looks for the conda environment
+named by <code>BNQA_CONDA_ENV</code> (default <code>bnqa</code>): first
+the active environment, then the <code>envs</code> folder of common
+conda installations (Miniforge, Miniconda, Anaconda, Mambaforge,
+<code>~/.conda</code>, <code>/opt/conda</code>, and on Windows
+<code>%LOCALAPPDATA%</code> and <code>C:\ProgramData</code>). An
+installed desktop app started from an icon therefore works without extra
+settings.</p>
+<h3 id="310-managing-the-environment">3.10 Managing the environment</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Activate</td>
+<td><code>conda activate bnqa</code></td>
+</tr>
+<tr class="even">
+<td>Update after an environment file changes</td>
+<td><code>conda env update -n bnqa -f conda/environment-cuda.yml --prune</code>
+(or rerun the setup script)</td>
+</tr>
+<tr class="odd">
+<td>Use another name</td>
+<td><code>bash scripts/conda_setup.sh cuda myname</code>, then set
+<code>BNQA_CONDA_ENV=myname</code> for the launch scripts and desktop
+app</td>
+</tr>
+<tr class="even">
+<td>Save settings in the environment</td>
+<td><code>conda env config vars set -n bnqa HF_HOME=/big/disk/hf BNQA_HOME=/big/disk/qa</code>,
+then re-activate</td>
+</tr>
+<tr class="odd">
+<td>Reproduce on another machine</td>
+<td>Use the same environment file; compare against the saved
+<code>.lock.yml</code> and
+<code>installed-environment-bnqa.txt</code></td>
+</tr>
+<tr class="even">
+<td>Remove</td>
+<td><code>conda env remove -n bnqa</code> (your workspace and model
+cache are kept)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-preparing-your-dataset">4. Preparing your dataset</h2>
+<h3 id="41-supported-formats">4.1 Supported formats</h3>
+<p>XLSX, JSON (an array of rows, or an object with a <code>data</code>
+or <code>rows</code> array), JSONL (one JSON object per line), CSV, TSV
+and delimited <code>.txt</code>. CSV files may use commas, semicolons
+(common in European Excel exports), tabs or pipes; the separator is
+detected from the header line. Text files may be UTF-8 (with or without
+byte-order mark) or UTF-16, as saved by Excel's "Unicode text".</p>
+<p>Chat and instruction datasets are understood directly:</p>
+<ul>
+<li>OpenAI chat format:
+<code>{"messages": [{"role": "user", …}, {"role": "assistant", …}]}</code>;
+every user→assistant pair becomes one row;</li>
+<li>ShareGPT:
+<code>{"conversations": [{"from": "human", …}, {"from": "gpt", …}]}</code>;</li>
+<li>Alpaca: <code>instruction</code>, optional <code>input</code>,
+<code>output</code>; instruction and input together form the
+question;</li>
+<li>nested objects are flattened (<code>meta.source</code> is matched
+like <code>source</code>), and SQuAD-style answers
+(<code>{"text": [...]}</code>) are unpacked.</li>
+</ul>
+<p>Images, PDFs and screenshots are not datasets: the application reads
+text only.</p>
+<h3 id="42-columns">4.2 Columns</h3>
+<p>Your columns can have <strong>any names</strong>. At import the app
+aligns them to the fields of <code>data/sample.json</code>:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Required</th>
+<th>Purpose</th>
+<th>Recognised automatically from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Question_OCR</code></td>
+<td>Yes</td>
+<td>Question text</td>
+<td>headers such as question, prompt, problem, query, instruction, প্রশ্ন,
+সমস্যা; otherwise the column that reads most like questions (question
+marks, কত, নির্ণয়, find, solve …)</td>
+</tr>
+<tr class="even">
+<td><code>Answer_OCR</code></td>
+<td>Yes</td>
+<td>Reference answer or worked solution</td>
+<td>answer, solution, response, output, explanation, উত্তর, সমাধান,
+ব্যাখ্যা; otherwise the longest remaining text column</td>
+</tr>
+<tr class="odd">
+<td><code>final_answer</code></td>
+<td>Optional</td>
+<td>Short final result, e.g. <code>2</code>, <code>x = 3</code>,
+<code>12 টাকা</code>. Enables mathematical scoring and teaches
+<code>&lt;final&gt;…&lt;/final&gt;</code></td>
+<td>final_answer, final, result, answer_key, correct_answer, চূড়ান্ত_উত্তর,
+ফলাফল; or a column of short values that appear inside the solutions</td>
+</tr>
+<tr class="even">
+<td><code>source_id</code></td>
+<td>Strongly recommended</td>
+<td>Exam, book chapter or document of each row; keeps related rows in
+one split</td>
+<td>source, exam, board, paper, chapter, book, উৎস, বোর্ড, অধ্যায়,
+পরীক্ষা</td>
+</tr>
+<tr class="odd">
+<td><code>id</code></td>
+<td>Optional</td>
+<td>Unique row ID; generated if missing</td>
+<td>id, qid, serial, ক্রমিক</td>
+</tr>
+<tr class="even">
+<td><code>relevant_ids</code></td>
+<td>Optional</td>
+<td>Training-row IDs that should be retrieved (list or comma-separated);
+enables retrieval scoring</td>
+<td>relevant_ids, related_ids, references</td>
+</tr>
+<tr class="odd">
+<td><code>Question_Image</code>, <code>Answer_Image</code></td>
+<td>Optional</td>
+<td>Metadata only; images are never read</td>
+<td>image, figure, ছবি, or a column of image file names</td>
+</tr>
+</tbody>
+</table>
+<p>When a file has both a short "answer" column and a long solution
+column, the long one becomes <code>Answer_OCR</code> and the short one
+<code>final_answer</code>. Every choice is shown with a reason and a
+confidence before import, and you can change any of them (Section
+6.).</p>
+<p><strong>No final-answer column?</strong> The app reads the final
+value from the end of each solution, but only from unambiguous forms: a
+labelled line (<code>উত্তর: 12 টাকা</code>, <code>Answer: 5</code>,
+<code>অতএব x = 3</code>) or a single-variable assignment
+(<code>x = 3</code>). An intermediate line such as <code>2x = 6</code>
+is never used. The audit says how many final answers came from the file
+and how many were read from solutions.</p>
+<h3 id="43-example-rows">4.3 Example rows</h3>
+<table>
+<thead>
+<tr class="header">
+<th>id</th>
+<th>Question_OCR</th>
+<th>Answer_OCR</th>
+<th>source_id</th>
+<th>final_answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>q001</td>
+<td>যদি 2x + 3 = 7 হয়, x এর মান নির্ণয় কর।</td>
+<td>উভয় পাশ থেকে 3 বিয়োগ করলে, 2x = 4। উভয় পাশকে 2 দিয়ে ভাগ করলে x =
+2।</td>
+<td>ssc_2023_dhaka</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>q002</td>
+<td>Solve কর: 2x + 4 = 10. x কত?</td>
+<td>প্রথমে 4 subtract করি: 2x = 6. Then divide by 2, তাই x = 3।</td>
+<td>ssc_2023_dhaka</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>q003</td>
+<td>If 2x + 5 = 13, find x.</td>
+<td>Subtract 5 from both sides: 2x = 8. Divide by 2: x = 4.</td>
+<td>hsc_2022_ctg</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-minimum-size-and-splitting-rules">4.4 Minimum size and
+splitting rules</h3>
+<ul>
+<li>At least <strong>10 unique rows</strong> and <strong>3 independent
+source groups</strong> are required.</li>
+<li>Rows are grouped by <code>source_id</code>. Rows with identical
+questions (after case and whitespace normalisation) are joined into the
+same group even if their sources differ.</li>
+<li>Groups are shuffled with a fixed seed and split about <strong>80 /
+10 / 10</strong> by group count into train, validation and test
+sets.</li>
+<li>If <code>source_id</code> is missing, the importer tries to derive
+it from image file names such as <code>SSC_BAR_GM_2023_Q01.png</code>
+(giving <code>SSC_BAR_GM_2023</code>). If that fails, each distinct
+question becomes its own group and a warning is shown.</li>
+<li>Exact duplicate question–answer pairs are removed. Rows missing a
+question or answer are rejected and listed.</li>
+</ul>
+<p>Keeping exams together matters: if questions from one exam appear in
+both training and test sets, benchmark scores become optimistic.</p>
+<h3 id="45-checklist-before-importing">4.5 Checklist before
+importing</h3>
+<ol type="1">
+<li>Check OCR for mathematical symbols: minus signs, exponents, roots,
+fractions, set notation and Bangla digits.</li>
+<li>Add a text description where a solution depends on a diagram the OCR
+did not capture.</li>
+<li>Fill <code>source_id</code> for every row.</li>
+<li>Add <code>final_answer</code> if you want exact final-answer
+scoring. It is the most meaningful automatic metric for
+mathematics.</li>
+<li>Save as UTF-8 (for CSV) or XLSX.</li>
+</ol>
+<h2 id="5-starting-the-application">5. Starting the application</h2>
+<h3 id="51-web-app">5.1 Web app</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve</span></code></pre></div>
+<p>Or, without activating: <code>bash scripts/start_web.sh</code>
+(Windows: <code>powershell -File scripts\start_web.ps1</code>).</p>
+<p>Open <strong><a
+href="http://127.0.0.1:8765">http://127.0.0.1:8765</a></strong> in your
+browser. To use another port, add <code>--port 8766</code>. Stop the
+server with Ctrl+C.</p>
+<h3 id="52-demo-mode">5.2 Demo mode</h3>
+<p>To explore the interface without installing machine-learning
+libraries, use the small demo environment:</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">-f</span> conda/environment-demo.yml</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa-demo</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve <span class="at">--demo</span></span></code></pre></div>
+<p>Demo mode supports import, indexing and retrieval. "Answers" are
+clearly labelled retrieved excerpts, and training and benchmarking are
+disabled.</p>
+<h3 id="53-desktop-app">5.3 Desktop app</h3>
+<p>From the project folder:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/start_desktop.sh</span></code></pre></div>
+<p>On Windows:
+<code>powershell -ExecutionPolicy Bypass -File scripts\start_desktop.ps1</code>.
+With the environment active you can also run <code>npm start</code> in
+the <code>desktop</code> folder.</p>
+<p>The desktop app starts its own backend on a free port and closes it
+when you quit. It stores its workspace in the operating system's
+application-data folder unless you set <code>BNQA_HOME</code> (Section
+15.1). While a job runs, closing the window asks you to wait.</p>
+<h3 id="54-using-a-remote-gpu-server-from-your-laptop">5.4 Using a
+remote GPU server from your laptop</h3>
+<ol type="1">
+<li>On the server, start the backend (it listens only on the server's
+loopback address):</li>
+</ol>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="va">CUDA_VISIBLE_DEVICES</span><span class="op">=</span>0 <span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve <span class="at">--port</span> 8765</span></code></pre></div>
+<ol start="2" type="1">
+<li>On your laptop, open an SSH tunnel:</li>
+</ol>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-N</span> <span class="at">-L</span> 8765:127.0.0.1:8765 user@server</span></code></pre></div>
+<ol start="3" type="1">
+<li>Open <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a> in
+the laptop browser, or start the desktop app with
+<code>BNQA_URL=http://127.0.0.1:8765 npm start</code>.</li>
+</ol>
+<p>Files you upload are stored on the server, where the backend runs.
+Never expose the server port directly to a network; use SSH.</p>
+<h3 id="55-screen-layout">5.5 Screen layout</h3>
+<ul>
+<li><strong>Header</strong>: backend status, including whether a model
+is loaded in memory and whether local model folders are configured.</li>
+<li><strong>Context bar</strong>: the active <strong>Dataset</strong>,
+<strong>RAG index</strong>, <strong>Device</strong> (Auto, CPU or CUDA
+GPU) and <strong>Weights</strong> (native precision or 4-bit). These
+apply to every tab.</li>
+<li><strong>Four tabs</strong> in workflow order: <strong>1
+Data</strong>, <strong>2 Train</strong>, <strong>3 Ask</strong>,
+<strong>4 Benchmark</strong>.</li>
+<li><strong>Jobs panel</strong> at the bottom: status, progress bar,
+<strong>Cancel</strong> button and live log of the current or a recent
+job.</li>
+</ul>
+<p>Only one job runs at a time. Starting another shows a message until
+the first finishes or is cancelled.</p>
+<h2 id="6-step-1--import-your-data-data-tab">6. Step 1 — Import your
+data (Data tab)</h2>
+<ol type="1">
+<li>Open the <strong>Data</strong> tab.</li>
+<li>Click <strong>File</strong> and choose your dataset (up to 28 MB in
+the browser; use the command line for larger files, Section 13.).</li>
+<li>Optional settings:
+<ul>
+<li><strong>Sheet</strong>: for XLSX files with several sheets;
+otherwise the first sheet is used.</li>
+<li><strong>Split seed</strong> (default 42): decides which source
+groups go to train, validation and test. Import the same file with other
+seeds to measure how much results depend on the split (Section
+12.).</li>
+<li><strong>LaTeX in the data</strong>: <em>Keep as is</em>, or
+<em>Convert to plain Unicode maths</em>, which turns
+<code>$\frac{1}{2}$</code> into <code>1/2</code>, <code>x^{2}</code>
+into <code>x²</code> and <code>\sqrt{x}</code> into <code>√x</code> in
+questions and answers. Converting teaches fine-tuned models to answer
+without LaTeX.</li>
+</ul></li>
+<li>Click <strong>Detect columns</strong>. A table shows, for each
+field, the column chosen, the reason and a confidence; uncertain choices
+are marked "(check)". A preview shows the first question and its answer
+as they will be used.</li>
+<li>Change any field with its drop-down, or set it to "— none —".
+Question and answer are required.</li>
+<li>Click <strong>Import and split</strong>.</li>
+<li>Read the <strong>Dataset audit</strong>:
+<ul>
+<li><strong>Train / Validation / Test</strong>, <strong>Source
+groups</strong>, <strong>Duplicates removed</strong>, <strong>Rows
+rejected</strong> (with reasons for the first ones);</li>
+<li><strong>Scripts</strong>: how many rows are Bangla-script, mixed, or
+Latin-script;</li>
+<li><strong>Columns</strong>: the mapping that was used, and the split
+seed;</li>
+<li><strong>Final answers</strong>: how many came from the file, how
+many were read from solutions, how many are missing;</li>
+<li>warnings, for example about missing source IDs, uncertain detection,
+or repeated questions with different answers.</li>
+</ul></li>
+<li>Click <strong>Download aligned file</strong> to get the accepted
+rows in the <code>sample.json</code> field layout
+(<code>aligned.json</code>). Check a few rows, especially derived final
+answers.</li>
+</ol>
+<p>To try the application without your own data, click <strong>Use the
+30-row sample</strong>. The sample is illustrative only.</p>
+<p>Importing identical content with the same seed produces the same
+dataset ID, so re-importing does not create duplicates. Datasets
+imported with different seeds get different IDs; switch between them in
+the context bar.</p>
+<p><strong>Bangla script classification.</strong> Rows are labelled
+<code>bangla_script</code>, <code>mixed_script</code> or
+<code>latin_or_other</code> from the characters they contain. A Bangla
+question with a variable such as <code>x</code> counts as mixed. This is
+a character heuristic, not language detection.</p>
+<h2 id="7-step-2--build-the-retrieval-index-data-tab">7. Step 2 — Build
+the retrieval index (Data tab)</h2>
+<p>RAG modes need an index of your training rows.</p>
+<ol type="1">
+<li>In <strong>Build the retrieval index</strong>, choose a
+<strong>Retriever</strong>:
+<ul>
+<li><strong>BM25 keyword search</strong>: fast, fully offline, works
+well when similar problems share numbers and wording;</li>
+<li><strong>Hybrid</strong>: BM25 combined with
+<code>intfloat/multilingual-e5-small</code> embeddings through
+reciprocal-rank fusion. It downloads the embedding model on first use
+and can match paraphrases across Bangla and English.</li>
+</ul></li>
+<li>Click <strong>Build index</strong>. Progress appears in the Jobs
+panel.</li>
+<li>When it finishes, the index appears in the <strong>RAG
+index</strong> selector of the context bar, and RAG cells become
+available in the Ask and Benchmark grids.</li>
+</ol>
+<p>Only the <strong>training split</strong> is indexed, so validation
+and test answers can never be retrieved. Each training row becomes one
+or more passages of the form "Question: … Solution: …".</p>
+<h2 id="8-step-3--fine-tune-models-train-tab">8. Step 3 — Fine-tune
+models (Train tab)</h2>
+<h3 id="81-train-one-model">8.1 Train one model</h3>
+<ol type="1">
+<li>Open the <strong>Train</strong> tab.</li>
+<li>In the context bar, set <strong>Device</strong> to <strong>CUDA
+GPU</strong> (or <strong>Auto</strong>) and <strong>Weights</strong> to
+<strong>Native precision</strong> for LoRA, or <strong>4-bit</strong>
+for QLoRA on smaller GPUs.</li>
+<li>Choose the <strong>Model</strong>. Start with Qwen3-0.6B to confirm
+your setup works.</li>
+<li>Set the training options (Section 8.2), or keep the defaults.</li>
+<li>Click <strong>Train this model</strong>.</li>
+<li>Watch progress:
+<ul>
+<li>the progress bar shows step, total steps and estimated time
+left;</li>
+<li>the <strong>Jobs</strong> log shows loading, tokenisation and each
+optimizer step;</li>
+<li>the loss chart updates with training loss (blue line) and validation
+loss (orange points).</li>
+</ul></li>
+<li>When training finishes, the results panel shows the run's facts and
+<strong>Key takeaways</strong>, and the run appears in <strong>All
+training runs</strong>.</li>
+<li>To stop early, click <strong>Cancel</strong> in the Jobs panel. The
+run is marked <em>cancelled</em> and is never offered as an
+adapter.</li>
+</ol>
+<h3 id="82-training-options">8.2 Training options</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Default</th>
+<th>Range</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Epochs</td>
+<td>3</td>
+<td>1–100</td>
+<td>Passes over the training set. More epochs can overfit small
+datasets.</td>
+</tr>
+<tr class="even">
+<td>Sequence length</td>
+<td>1024</td>
+<td>128–8192</td>
+<td>Maximum tokens per example (prompt plus answer). Longer rows are
+<strong>skipped</strong>, never cut off.</td>
+</tr>
+<tr class="odd">
+<td>LoRA rank</td>
+<td>8</td>
+<td>1–128</td>
+<td>Adapter capacity. 8–16 is typical; higher uses more memory.</td>
+</tr>
+<tr class="even">
+<td>Batch size</td>
+<td>1</td>
+<td>1–32</td>
+<td>Examples per step per device. Keep 1 on small GPUs.</td>
+</tr>
+<tr class="odd">
+<td>Gradient accumulation</td>
+<td>8</td>
+<td>1–128</td>
+<td>Steps accumulated before an update. Effective batch = batch size ×
+accumulation.</td>
+</tr>
+<tr class="even">
+<td>Learning rate</td>
+<td>0.0002</td>
+<td>1e-7–0.01</td>
+<td>1e-4 to 3e-4 is a common LoRA range.</td>
+</tr>
+<tr class="odd">
+<td>Checkpoint every N steps</td>
+<td>0 (each epoch)</td>
+<td>0 or more</td>
+<td>Evaluates and saves a resumable checkpoint every N optimizer steps.
+Smaller N loses less work after an interruption but adds
+evaluations.</td>
+</tr>
+<tr class="even">
+<td>GPUs per job</td>
+<td>1</td>
+<td>1–16</td>
+<td>More than one splits the model's layers across GPUs, for models that
+do not fit on one.</td>
+</tr>
+<tr class="odd">
+<td>LoRA targets</td>
+<td>Attention layers</td>
+<td>Attention / All linear</td>
+<td><strong>All linear</strong> also adapts the feed-forward layers:
+stronger adaptation, about 2–3× more trainable parameters. Layer names
+are chosen per architecture; Phi-4-mini uses its fused
+<code>qkv_proj</code> and <code>gate_up_proj</code> layers.</td>
+</tr>
+</tbody>
+</table>
+<p>Fixed settings: LoRA alpha is twice the rank, dropout 0.05, weight
+decay 0.01, warmup 5%, gradient checkpointing on, seed 42. On CUDA the
+app uses BF16 when the GPU supports it, otherwise FP16. On CPU it uses
+FP32.</p>
+<h3 id="83-what-happens-during-training">8.3 What happens during
+training</h3>
+<ol type="1">
+<li>The base model loads (4-bit NF4 with double quantisation if you
+chose 4-bit).</li>
+<li>Each training and validation row is formatted with the model's own
+chat template. The model learns only the answer tokens; the prompt is
+masked from the loss.</li>
+<li>If a row has <code>final_answer</code>, the target answer ends with
+<code>&lt;final&gt;…&lt;/final&gt;</code>.</li>
+<li>Rows longer than the sequence length are excluded and listed by
+ID.</li>
+<li>The app measures tokenizer cost on your rows: characters per token
+for each script, and the median, 95th percentile and maximum row length
+in tokens.</li>
+<li>Validation loss is measured before training, after each epoch (or
+every N steps) and at the end.</li>
+<li>The adapter from the checkpoint with the lowest validation loss is
+saved. Intermediate checkpoints are kept while training runs, so an
+interrupted run can resume, and deleted once it completes.</li>
+<li>The prompt version is recorded with the adapter. Version 1.2 uses a
+new prompt (reply language and plain maths, Section 9.3); adapters
+trained with 1.1 keep using the prompt they were trained with.</li>
+</ol>
+<h3 id="84-train-all-models">8.4 Train all models</h3>
+<p>Click <strong>Train all models</strong>. One training job per model
+is added to the queue with the current settings. With one GPU (or on
+CPU) they run one after another; with several GPUs they run in parallel,
+one per GPU. Each job runs in its own process, so memory is released
+between models. When all are done, the notice summarises how many
+succeeded and each model's validation loss change. A failure in one
+model (for example Llama without licence access) does not stop the
+others.</p>
+<p>Validation loss values are <strong>not comparable across model
+families</strong>, because the models use different tokenizers. Compare
+models only on the held-out benchmark.</p>
+<h3 id="85-reading-the-training-results">8.5 Reading the training
+results</h3>
+<p>The <strong>Training results</strong> panel shows the run selected at
+the top of the panel:</p>
+<ul>
+<li><strong>Loss chart</strong>: training loss per step and validation
+loss per evaluation. A falling orange line means the model is getting
+better at predicting held-out answers.</li>
+<li><strong>Facts</strong>: model, status, validation loss before and
+after, epochs, learning rate, LoRA settings, rows used and skipped,
+95th-percentile tokens per row, trainable parameters, minutes, and peak
+GPU memory.</li>
+<li><strong>Key takeaways</strong>, computed from the run:</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Takeaway</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Validation loss fell X%</td>
+<td>The adapter learned the style of your answers.</td>
+<td>Continue to the benchmark.</td>
+</tr>
+<tr class="even">
+<td>Validation loss rose</td>
+<td>Fine-tuning made held-out answers less likely.</td>
+<td>Lower the learning rate or epochs.</td>
+</tr>
+<tr class="odd">
+<td>Validation loss barely changed</td>
+<td>Little learning happened.</td>
+<td>Raise epochs or learning rate, the rank, or use all-linear
+targets.</td>
+</tr>
+<tr class="even">
+<td>Overfitting signal</td>
+<td>Validation loss was lowest at an earlier epoch, then rose.</td>
+<td>The best epoch is already saved; use fewer epochs next time.</td>
+</tr>
+<tr class="odd">
+<td>Generalisation gap</td>
+<td>Training loss is far below validation loss.</td>
+<td>More data or diverse sources will help more than more epochs.</td>
+</tr>
+<tr class="even">
+<td>Rows excluded for length</td>
+<td>Some rows exceeded the sequence length.</td>
+<td>Raise the sequence length if memory allows.</td>
+</tr>
+<tr class="odd">
+<td>Tokenizer cost</td>
+<td>How many more tokens Bangla or mixed text needs than English.</td>
+<td>Budget sequence length, context and output tokens accordingly.</td>
+</tr>
+<tr class="even">
+<td>Only N training rows</td>
+<td>Small training set.</td>
+<td>Expect modest, variable gains; rely on the benchmark.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>All training runs</strong> table lists every run for the
+active dataset with loss before and after, change, rows used and
+skipped, and duration. Click <strong>View</strong> to open any run.</p>
+<p>Loss measures how likely the reference answers are; it does not prove
+mathematical correctness. Always confirm with the benchmark.</p>
+<h3 id="86-cancelling-and-resuming">8.6 Cancelling and resuming</h3>
+<p><strong>Cancel</strong> (in the Jobs panel, or next to each queued or
+running job) asks the worker to stop. It stops at the next safe point,
+records the run as <code>cancelled</code> and keeps its checkpoints.
+This works the same way on Windows, Linux and macOS. If a worker does
+not respond within a minute, for example because it is stuck in one very
+long GPU operation, it is stopped forcibly and the run is marked
+<code>interrupted</code>; the Jobs panel then says "(worker had to be
+stopped)".</p>
+<p>A run that was cancelled, interrupted by a crash or power cut, or
+failed after saving at least one complete checkpoint shows a
+<strong>Resume</strong> button in the runs table and under the loss
+chart. Resuming continues from the newest complete checkpoint with the
+original settings: the optimizer state, learning-rate schedule and step
+counter continue where they stopped, steps logged after that checkpoint
+are replayed, and the total training time adds up across attempts. The
+run's facts show which step it resumed from.</p>
+<h2 id="9-step-4--ask-questions-ask-tab">9. Step 4 — Ask questions (Ask
+tab)</h2>
+<h3 id="91-ask-one-model">9.1 Ask one model</h3>
+<ol type="1">
+<li>Open the <strong>Ask</strong> tab.</li>
+<li>Choose the <strong>Model</strong> and <strong>Mode</strong>.</li>
+<li>For fine-tuned modes, choose the <strong>Adapter</strong>. The
+newest adapter for this model and dataset is selected by default,
+labelled with its date and validation loss.</li>
+<li>For RAG modes, make sure a <strong>RAG index</strong> is selected in
+the context bar.</li>
+<li>Type the question in Bangla, English or both.</li>
+<li>Optionally open <strong>Generation settings</strong> (Section
+9.2).</li>
+<li>Click <strong>Get answer</strong>.</li>
+</ol>
+<p>The first question with a model loads it, which can take from seconds
+to minutes. The model then stays in memory, so later questions with the
+same model, in any of its four modes, start immediately. Click
+<strong>Free model memory</strong> to unload it. Training and benchmark
+jobs also unload it automatically.</p>
+<h3 id="92-generation-settings">9.2 Generation settings</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Output tokens</td>
+<td>256</td>
+<td>Maximum answer length. Worked solutions often need 512–1024.
+Remember that Bangla uses more tokens per word.</td>
+</tr>
+<tr class="even">
+<td>Context tokens</td>
+<td>2048</td>
+<td>Maximum prompt plus output. If retrieved passages do not fit, the
+least relevant ones are dropped.</td>
+</tr>
+<tr class="odd">
+<td>Passages to retrieve</td>
+<td>3</td>
+<td>Number of retrieved passages for RAG modes (1–10).</td>
+</tr>
+<tr class="even">
+<td>Temperature</td>
+<td>0</td>
+<td>0 gives repeatable (greedy) answers. Higher values sample with top-p
+0.9.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-reading-the-answer">9.3 Reading the answer</h3>
+<p>While the model writes, the answer appears <strong>word by
+word</strong> (streaming); in comparisons, every card fills in as its
+combination answers.</p>
+<ul>
+<li><strong>Answer</strong>: shown like a chat message. Paragraphs,
+lists and <strong>bold</strong> text are formatted; formulas written in
+LaTeX (<code>$…$</code>, <code>$$…$$</code>, <code>\(…\)</code>,
+<code>\[…\]</code>) are typeset, so no dollar signs or backslashes
+appear; plain powers such as <code>x^2</code> are shown as superscripts;
+the value inside <code>&lt;final&gt;…&lt;/final&gt;</code> appears as a
+highlighted <strong>Final answer</strong> chip. Prices such as "$5" stay
+as written.</li>
+<li><strong>Language</strong>: the prompt tells the model to reply in
+Bangla when the question is mostly Bangla, in English when it is mostly
+English, and in the same mix otherwise, and to write maths as plain
+Unicode (×, ÷, −, ², √) rather than LaTeX.</li>
+<li><strong>Facts</strong>: model, mode, generation seconds, tokens per
+second, prompt tokens, output tokens, model load time (or "reused"), and
+GPU memory.</li>
+<li><strong>Key takeaways</strong> for this answer:
+<ul>
+<li>whether the answer kept the question's main script, or drifted;</li>
+<li>the extracted <code>&lt;final&gt;</code> answer, or the labelled
+last line used instead;</li>
+<li>how many arithmetic steps could be checked and whether they hold,
+with the first failing step;</li>
+<li>whether the final answer satisfies the question's equation when
+substituted;</li>
+<li>for RAG: which retrieved passages were cited ([S1], [S2] …), whether
+none were cited, and whether the answer copies long phrases from a
+retrieved solution;</li>
+<li>dropped passages, truncation at the output limit, and model-load
+reuse.</li>
+</ul></li>
+<li><strong>Retrieved passages used</strong>: the exact passages placed
+in the prompt, with their source groups.</li>
+</ul>
+<p>Click <strong>Save as JSON</strong> to keep the full result,
+including sources and measurements.</p>
+<h3 id="94-compare-one-question-across-models-and-modes">9.4 Compare one
+question across models and modes</h3>
+<p>The lower part of the Ask tab answers the question in the box above
+with several combinations at once.</p>
+<ol type="1">
+<li>In the grid, rows are models and columns are modes. Click cells to
+select them.
+<ul>
+<li>Click a <strong>model name</strong> to toggle its whole row, or a
+<strong>mode heading</strong> to toggle its column.</li>
+<li>Greyed cells explain what is missing: "Train this model first" for
+fine-tuned modes without an adapter, or "Build a RAG index first".</li>
+</ul></li>
+<li>Click <strong>Answer with selected</strong>.</li>
+<li>Each model loads once and answers in all of its selected modes; each
+card fills in live as it answers.</li>
+<li>Read the answer cards side by side. Each card shows timing, output
+tokens, passages used and its own takeaways.</li>
+<li>The <strong>Key takeaways</strong> above the cards summarise:
+<ul>
+<li>how many answers agree on the same <code>&lt;final&gt;</code> value
+(agreement is not proof);</li>
+<li>the fastest combination;</li>
+<li>combinations with language drift or truncated output;</li>
+<li>skipped or failed combinations and why.</li>
+</ul></li>
+</ol>
+<p>One question is only an anecdote. Use the benchmark for
+conclusions.</p>
+<h2 id="10-step-5--benchmark-on-held-out-questions-benchmark-tab">10.
+Step 5 — Benchmark on held-out questions (Benchmark tab)</h2>
+<h3 id="101-run-a-benchmark">10.1 Run a benchmark</h3>
+<ol type="1">
+<li>Open the <strong>Benchmark</strong> tab.</li>
+<li>Select cells in the grid, as in Section 9.4. For the full
+experiment, select all 32 cells after training all eight models and
+building an index.</li>
+<li>Set <strong>Questions to use</strong>: 0 uses the whole test split.
+Start with a small number, such as 10–20, to check settings and
+runtime.</li>
+<li>Set <strong>Samples per question</strong>. 1 (default) gives one
+greedy answer per question. With 3–10, each question is answered several
+times with sampling (temperature 0.7 unless the Ask tab sets a higher
+one); the report then gives the mean score, a majority-vote answer and
+pass@k (Section 10.3). Runtime grows with the number of samples.</li>
+<li><strong>GPUs per job</strong>: more than one splits large models
+across GPUs.</li>
+<li>Output tokens, context tokens and passages come from the Ask tab's
+generation settings. Set output tokens high enough for complete
+solutions; truncated answers score poorly.</li>
+<li>Click <strong>Run benchmark</strong>. If other jobs occupy the GPUs,
+it waits in the queue.</li>
+<li>Follow the progress bar ("answers done of total, current
+combination") and the Jobs log.</li>
+</ol>
+<p>The newest adapter per model is used. Each model is loaded once for
+all of its modes. Answers are saved question by question, so an
+interrupted benchmark can resume (Section 10.5 onwards).</p>
+<h3 id="102-read-the-results">10.2 Read the results</h3>
+<ul>
+<li><strong>Report selector</strong> (top right): pick any saved
+benchmark for the active dataset. Each entry shows its status, completed
+combinations, number of questions and samples.</li>
+<li><strong>Heatmap</strong>: models × modes, coloured from worst (red)
+to best (green), with the <strong>95% confidence interval</strong> and
+number of questions under each value. The best cell is outlined. When
+all values are equal, cells are neutral grey, because there is no
+winner. Use <strong>Colour by</strong> to switch metrics; the default is
+<em>Final answer correct (maths)</em>.</li>
+<li><strong>Key takeaways</strong>: see Section 10.4.</li>
+<li><strong>Paired comparisons</strong>: for each model, the effect of
+fine-tuning, of RAG, of RAG on top of fine-tuning, and of both: mean
+difference, 95% interval, better/worse/tied question counts, and
+sign-test p-value. An interval that excludes zero (shown in bold) means
+the change is larger than the question-to-question noise.</li>
+<li><strong>All metrics</strong>: the full table for every combination,
+including skipped and failed ones with reasons.</li>
+<li><strong>Question-by-question</strong>: pick a combination and read
+each question, the model's answer and the reference, rendered with
+formulas. The header line shows whether the final answer was correct and
+how it was matched (exact, numeric, unit, set, symbolic), how many steps
+were checked, whether the question's equation is satisfied, and for
+several samples the voted answer and agreement. Always read some of
+these before trusting a ranking.</li>
+</ul>
+<h3 id="103-metrics">10.3 Metrics</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Final answer correct (maths)</td>
+<td>Main metric when <code>final_answer</code> exists. The model's final
+answer (from <code>&lt;final&gt;</code>, or a clearly labelled last
+line) is compared <strong>by value</strong>: <code>1/2</code> =
+<code>0.5</code> = <code>০.৫</code>; <code>0.33</code> =
+<code>1/3</code> (rounded to the reference's decimals); <code>50%</code>
+= <code>0.5</code>; <code>100 cm</code> = <code>1 m</code>,
+<code>1 কিমি</code> = <code>1000 মিটার</code>, <code>৳20</code> =
+<code>20 টাকা</code>; sets and <code>±</code> in any order
+(<code>x = 2, 3</code> = <code>3 or 2</code>); expressions and equations
+by random-point testing (<code>2(x+1)</code> = <code>2x+2</code>,
+<code>y = 2x+1</code> = <code>2x − y + 1 = 0</code>). Different units of
+different kinds (<code>5 kg</code> vs <code>5 cm</code>) are wrong.</td>
+</tr>
+<tr class="even">
+<td>Final answer, exact text</td>
+<td>Legacy 1.1 metric: <code>&lt;final&gt;</code> text equal to
+<code>final_answer</code> after normalisation. Kept for comparison with
+older reports.</td>
+</tr>
+<tr class="odd">
+<td>Units ok</td>
+<td>For references with a unit: share of final answers that give a
+compatible unit (a correct number without its unit counts as correct
+above but not here).</td>
+</tr>
+<tr class="even">
+<td>Arithmetic steps correct</td>
+<td>Every <code>a = b</code> step in the answer where both sides can be
+evaluated (pure arithmetic, or one variable with the final value
+substituted) is checked; share that hold. Also reports the first failing
+step.</td>
+</tr>
+<tr class="odd">
+<td>Satisfies question</td>
+<td>The final answer substituted into the question's one-variable
+equation(s); share of answers that satisfy them. Only counted when the
+question contains such an equation.</td>
+</tr>
+<tr class="even">
+<td>Final tag rate</td>
+<td>Share of answers that used
+<code>&lt;final&gt;…&lt;/final&gt;</code>.</td>
+</tr>
+<tr class="odd">
+<td>Majority vote correct</td>
+<td>With several samples: the most common final answer (answers grouped
+by mathematical equivalence) is correct.</td>
+</tr>
+<tr class="even">
+<td>Pass@k</td>
+<td>With several samples: at least one sampled answer is correct.</td>
+</tr>
+<tr class="odd">
+<td>Sample agreement</td>
+<td>With several samples: share of samples that agree with the majority
+answer.</td>
+</tr>
+<tr class="even">
+<td>Token F1 / Character F1</td>
+<td>Word- and character-level overlap with the reference, after LaTeX is
+converted to plain text.</td>
+</tr>
+<tr class="odd">
+<td>Exact match</td>
+<td>Whole answer identical to the reference after normalisation. Rare
+for worked solutions.</td>
+</tr>
+<tr class="even">
+<td>Script kept</td>
+<td>Share of answers that keep the question's main script.</td>
+</tr>
+<tr class="odd">
+<td>Truncated</td>
+<td>Share of answers that hit the output-token limit.</td>
+</tr>
+<tr class="even">
+<td>Seconds per answer, tokens per second, peak GPU GiB</td>
+<td>Speed and memory measurements. Tokens per second is not comparable
+across tokenizers.</td>
+</tr>
+<tr class="odd">
+<td>Retrieval recall / MRR</td>
+<td>Needs <code>relevant_ids</code>: share of relevant rows retrieved,
+and reciprocal rank of the first relevant one.</td>
+</tr>
+</tbody>
+</table>
+<p>Every quality metric gets a <strong>95% bootstrap confidence
+interval</strong> over questions (2,000 resamples, fixed seed, so
+reports are reproducible). Results are also broken down by script
+category (Bangla, mixed, Latin), each with its own intervals.</p>
+<p><strong>What is checked and what is not.</strong> Numbers, fractions,
+decimals, percentages, units, sets and simple algebra are verified; so
+are arithmetic steps and consistency with the question's equation.
+Proofs, explanations in words, geometry and anything needing a diagram
+are not verified; read those answers yourself.</p>
+<h3 id="104-benchmark-takeaways">10.4 Benchmark takeaways</h3>
+<p>Takeaways use mathematically checked final-answer accuracy when every
+combination has <code>final_answer</code> references, otherwise token
+F1. They report:</p>
+<ul>
+<li>the best combination and its margin over the runner-up, or a tie, or
+"no winner" when all scores are zero;</li>
+<li>a warning when there are fewer than 30 test questions, where
+differences under about 0.05 are likely noise;</li>
+<li>the best mode for each model;</li>
+<li>the effect of <strong>fine-tuning</strong>, <strong>RAG</strong>,
+<strong>RAG on top of fine-tuning</strong> and <strong>RAG + fine-tuning
+versus raw</strong>: the mean change across models, question-level
+counts of better, worse and tied answers, and which models show a change
+whose 95% interval excludes zero (or that no change is larger than the
+noise);</li>
+<li>the best combination for each script category;</li>
+<li>a faster alternative within 0.02 of the best score, if one
+exists;</li>
+<li>combinations with language fidelity below 80%, or more than 20%
+truncated answers;</li>
+<li>retrieval recall, if labelled;</li>
+<li>skipped or failed combinations with reasons;</li>
+<li>a closing note on what the scores verify and on repeating the
+benchmark with other split seeds.</li>
+</ul>
+<h3 id="105-export">10.5 Export</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Button</th>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HTML report</td>
+<td><code>report_….html</code></td>
+<td>Standalone report: takeaways, heatmap table with 95% intervals,
+paired comparisons, all metrics, script breakdown, sample predictions
+with typeset formulas (works offline)</td>
+</tr>
+<tr class="even">
+<td>CSV</td>
+<td><code>report_….csv</code></td>
+<td>One row per combination with all aggregate metrics</td>
+</tr>
+<tr class="odd">
+<td>Takeaways</td>
+<td><code>report_….md</code></td>
+<td>Key takeaways as Markdown</td>
+</tr>
+<tr class="even">
+<td>Full JSON</td>
+<td><code>report_….json</code></td>
+<td>Everything, including every prediction, reference, source passage
+and configuration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="106-resuming-and-combining-reports">10.6 Resuming and combining
+reports</h3>
+<p><strong>Resume.</strong> A benchmark that was cancelled or
+interrupted shows <strong>Resume</strong> next to the report selector.
+Resuming keeps every finished combination and every question already
+answered, and continues with the rest using the original settings.</p>
+<p><strong>Combine reports.</strong> To see how much a ranking depends
+on the particular test questions, import the same file two or more times
+with different <strong>split seeds</strong>, train and benchmark each,
+then select the reports in <strong>Combine reports</strong> and click
+<strong>Combine selected</strong>. The table gives, for each
+combination, the mean and standard deviation of the main metric across
+reports, and the takeaways name the combinations within one standard
+deviation of the best and those that vary strongly between splits.
+Repeated runs with several samples can be combined the same way.</p>
+<h2 id="11-training-on-a-cloud-gpu-colab-or-kaggle">11. Training on a
+cloud GPU (Colab or Kaggle)</h2>
+<p>Use this if your computer has no suitable GPU.</p>
+<ol type="1">
+<li>Open <code>notebooks/train_on_cloud_gpu.ipynb</code> in Google Colab
+(<strong>File → Upload notebook</strong>) or Kaggle.</li>
+<li>Select a GPU runtime (<strong>Runtime → Change runtime type →
+GPU</strong> in Colab).</li>
+<li>Run the first cell to confirm the GPU name and memory.</li>
+<li>Run <strong>Unpack the package</strong>. Upload the application zip
+when asked. Colab and Kaggle do not provide conda, so the notebook
+installs the same pinned packages with pip into the notebook's Python;
+the cloud's existing PyTorch is used. Results are fully compatible with
+your local conda installation.</li>
+<li>In <strong>Settings</strong>, adjust <code>MODELS</code> (all eight
+by default), optional column-name overrides (leave <code>None</code> for
+automatic detection), <code>SAMPLES</code>, the training settings (4-bit
+QLoRA by default), the generation settings and
+<code>TEST_LIMIT</code>.</li>
+<li>If you use Gemma or Llama, run the <strong>Hugging Face
+login</strong> cell and paste your token.</li>
+<li>Run <strong>Import your dataset</strong>. Upload your file; the
+split summary and warnings are printed, and a BM25 index is built.</li>
+<li>Run <strong>Train all selected models</strong>. Each model's
+takeaways are printed afterwards.</li>
+<li>Run <strong>Benchmark</strong>. The takeaways print and the HTML
+report displays inside the notebook.</li>
+<li>Optionally run <strong>Try one question</strong> to compare
+answers.</li>
+<li>Run <strong>Download the workspace</strong> to save
+<code>bnqa_workspace.zip</code>.</li>
+<li>On your computer, unzip it and start the app with that folder as the
+workspace:</li>
+</ol>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="va">BNQA_HOME</span><span class="op">=</span>/path/to/bnqa_workspace <span class="ex">python</span> <span class="at">-m</span> bnqa.cli serve</span></code></pre></div>
+<p>Your datasets, training runs, adapters and reports now appear in the
+local web or desktop app. To use the adapters for new answers locally,
+the base models download on first use, or you can point to local copies
+(Section 15.2).</p>
+<p>Cloud sessions are temporary: download the workspace before the
+session ends.</p>
+<h2 id="12-recommended-experiment-protocol">12. Recommended experiment
+protocol</h2>
+<p>For a fair comparison of all 32 combinations:</p>
+<ol type="1">
+<li><strong>Prepare data</strong>: clean OCR, fill a source column for
+every row, include final answers (or clear last lines such as
+<code>উত্তর: 5</code>).</li>
+<li><strong>Import</strong> with <strong>Detect columns</strong>, check
+the mapping and the aligned file, and keep the dataset ID. All runs and
+reports are tied to it.</li>
+<li><strong>Pilot</strong>: train Qwen3-0.6B for one epoch, ask a few
+questions in all four modes, and run a benchmark limited to 10
+questions.</li>
+<li><strong>Choose settings on validation data only</strong>: epochs,
+learning rate, rank and sequence length. Do not tune them by looking at
+test results.</li>
+<li><strong>Check sequence coverage</strong>: make sure few rows are
+skipped for any model. Tokenizers differ, so the same limit can skip
+different rows for different models.</li>
+<li><strong>Train all eight</strong> with the same settings (4-bit on
+GPUs under 16 GB). Read every run's takeaways.</li>
+<li><strong>Set output tokens</strong> high enough that under 20% of
+answers are truncated.</li>
+<li><strong>Run the full benchmark</strong> with all 32 cells. Consider
+5 samples per question for the final run.</li>
+<li><strong>Read the paired comparisons</strong>: treat a difference as
+real only when its 95% interval excludes zero.</li>
+<li><strong>Read predictions</strong>, especially wrong final answers,
+failing steps, RAG answers that copy retrieved solutions, and language
+drift.</li>
+<li><strong>Repeat on other splits</strong>: import the file with 2–4
+other split seeds, train and benchmark each, and use <strong>Combine
+reports</strong>. Report the mean and spread, not a single run.</li>
+<li><strong>Keep</strong> the dataset manifests, run manifests, report
+JSON and the environment record for reproducibility.</li>
+</ol>
+<p>A human review sheet can record, for each prediction: final answer
+correct, steps correct, OCR problem present, diagram missing, evidence
+relevant, citation supported, and language appropriate.</p>
+<h2 id="13-command-line-reference">13. Command-line reference</h2>
+<p>Every web action has a command-line equivalent. Run commands from the
+project folder with the <code>bnqa</code> environment active
+(<code>conda activate bnqa</code>). Commands print their JSON result to
+standard output and progress to standard error, so results can be piped
+to other tools.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>python -m bnqa.cli serve [--port N] [--demo]</code></td>
+<td>Start the web server</td>
+</tr>
+<tr class="even">
+<td><code>python -m bnqa.cli inspect FILE [--sheet NAME]</code></td>
+<td>Show the detected column mapping without importing</td>
+</tr>
+<tr class="odd">
+<td><code>python -m bnqa.cli prepare FILE [--question COL] [--answer COL] [--group COL] [--final COL] [--sheet NAME] [--seed N] [--latex keep|plain]</code></td>
+<td>Import and split a dataset; columns are detected automatically,
+flags override</td>
+</tr>
+<tr class="even">
+<td><code>python -m bnqa.cli index --config FILE</code></td>
+<td>Build a RAG index</td>
+</tr>
+<tr class="odd">
+<td><code>python -m bnqa.cli train --config FILE</code></td>
+<td>Train one model</td>
+</tr>
+<tr class="even">
+<td><code>python -m bnqa.cli train_all --config FILE</code></td>
+<td>Train several models, one after another</td>
+</tr>
+<tr class="odd">
+<td><code>python -m bnqa.cli resume_train --config FILE</code></td>
+<td>Resume a run: <code>{"run": "run_…"}</code></td>
+</tr>
+<tr class="even">
+<td><code>python -m bnqa.cli chat --config FILE</code></td>
+<td>Answer one question</td>
+</tr>
+<tr class="odd">
+<td><code>python -m bnqa.cli compare --config FILE</code></td>
+<td>Answer one question with several combinations</td>
+</tr>
+<tr class="even">
+<td><code>python -m bnqa.cli benchmark --config FILE</code></td>
+<td>Run a benchmark</td>
+</tr>
+<tr class="odd">
+<td><code>python -m bnqa.cli resume_benchmark --config FILE</code></td>
+<td>Resume a benchmark: <code>{"report": "report_…"}</code></td>
+</tr>
+<tr class="even">
+<td><code>python -m bnqa.cli combine --config FILE</code></td>
+<td>Combine reports:
+<code>{"reports": ["report_a", "report_b"]}</code></td>
+</tr>
+<tr class="odd">
+<td><code>python -m bnqa.cli doctor</code></td>
+<td>Check the installation</td>
+</tr>
+</tbody>
+</table>
+<p>Example configuration files are in <code>data/</code>. Replace the
+placeholder dataset and index IDs with the IDs printed by
+<code>prepare</code> and <code>index</code>.</p>
+<h3 id="131-configuration-fields">13.1 Configuration fields</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Used by</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dataset</code></td>
+<td>all</td>
+<td>Dataset ID from <code>prepare</code></td>
+</tr>
+<tr class="even">
+<td><code>index</code></td>
+<td>chat, compare, benchmark</td>
+<td>Index ID from <code>index</code>; needed for RAG modes</td>
+</tr>
+<tr class="odd">
+<td><code>method</code></td>
+<td>index</td>
+<td><code>bm25</code> or <code>hybrid</code></td>
+</tr>
+<tr class="even">
+<td><code>model</code></td>
+<td>train, chat</td>
+<td>A model key (Section 1.1)</td>
+</tr>
+<tr class="odd">
+<td><code>models</code></td>
+<td>train_all, compare, benchmark</td>
+<td>List of model keys; default all eight</td>
+</tr>
+<tr class="even">
+<td><code>mode</code></td>
+<td>chat</td>
+<td><code>raw</code>, <code>finetuned</code>, <code>rag_raw</code>,
+<code>rag_finetuned</code></td>
+</tr>
+<tr class="odd">
+<td><code>modes</code></td>
+<td>compare, benchmark</td>
+<td>List of modes; default all four</td>
+</tr>
+<tr class="even">
+<td><code>combos</code></td>
+<td>compare, benchmark</td>
+<td>Explicit pairs, e.g.
+<code>[["qwen3_06b","raw"],["qwen3_4b","rag_finetuned"]]</code>;
+overrides models × modes</td>
+</tr>
+<tr class="odd">
+<td><code>adapter</code></td>
+<td>chat</td>
+<td>Run ID for fine-tuned modes</td>
+</tr>
+<tr class="even">
+<td><code>adapters</code></td>
+<td>compare, benchmark</td>
+<td>Map of model key to run ID; default is the newest completed run</td>
+</tr>
+<tr class="odd">
+<td><code>question</code></td>
+<td>chat, compare</td>
+<td>Question text</td>
+</tr>
+<tr class="even">
+<td><code>device</code></td>
+<td>all model steps</td>
+<td><code>auto</code>, <code>cpu</code>, <code>cuda</code></td>
+</tr>
+<tr class="odd">
+<td><code>quantization</code></td>
+<td>all model steps</td>
+<td><code>none</code> or <code>4bit</code> (CUDA only)</td>
+</tr>
+<tr class="even">
+<td><code>epochs</code>, <code>max_length</code>, <code>rank</code>,
+<code>batch_size</code>, <code>accumulation</code>,
+<code>learning_rate</code>, <code>lora_targets</code></td>
+<td>train, train_all</td>
+<td>See Section 8.2; <code>lora_targets</code> is <code>attention</code>
+or <code>all_linear</code></td>
+</tr>
+<tr class="odd">
+<td><code>keep_checkpoints</code></td>
+<td>train, train_all</td>
+<td><code>true</code> keeps intermediate checkpoints</td>
+</tr>
+<tr class="even">
+<td><code>checkpoint_steps</code></td>
+<td>train, train_all</td>
+<td>Save a resumable checkpoint every N steps; 0 = each epoch</td>
+</tr>
+<tr class="odd">
+<td><code>gpus</code></td>
+<td>train, benchmark</td>
+<td>GPUs per job (1–16); the web server assigns them</td>
+</tr>
+<tr class="even">
+<td><code>samples</code></td>
+<td>benchmark</td>
+<td>Answers per question (1–20); above 1 uses sampling and adds majority
+vote and pass@k</td>
+</tr>
+<tr class="odd">
+<td><code>run</code></td>
+<td>resume_train</td>
+<td>Run ID to resume</td>
+</tr>
+<tr class="even">
+<td><code>report</code> / <code>reports</code></td>
+<td>resume_benchmark / combine</td>
+<td>Report ID to resume / list of report IDs to combine</td>
+</tr>
+<tr class="odd">
+<td><code>max_new_tokens</code>, <code>context_limit</code>,
+<code>top_k</code>, <code>temperature</code></td>
+<td>chat, compare, benchmark</td>
+<td>See Section 9.2</td>
+</tr>
+<tr class="even">
+<td><code>limit</code></td>
+<td>benchmark</td>
+<td>Number of test questions; 0 = all</td>
+</tr>
+<tr class="odd">
+<td><code>seed</code></td>
+<td>all</td>
+<td>Random seed (default 42)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="132-example-benchmark-two-models-in-two-modes">13.2 Example:
+benchmark two models in two modes</h3>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;dataset&quot;</span><span class="fu">:</span> <span class="st">&quot;ds_0123456789abcdef&quot;</span><span class="fu">,</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;index&quot;</span><span class="fu">:</span> <span class="st">&quot;idx_0123456789abcdef_bm25&quot;</span><span class="fu">,</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;models&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;qwen3_06b&quot;</span><span class="ot">,</span> <span class="st">&quot;qwen3_4b&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;modes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;raw&quot;</span><span class="ot">,</span> <span class="st">&quot;rag_finetuned&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;device&quot;</span><span class="fu">:</span> <span class="st">&quot;cuda&quot;</span><span class="fu">,</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;quantization&quot;</span><span class="fu">:</span> <span class="st">&quot;none&quot;</span><span class="fu">,</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;max_new_tokens&quot;</span><span class="fu">:</span> <span class="dv">512</span><span class="fu">,</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;context_limit&quot;</span><span class="fu">:</span> <span class="dv">4096</span><span class="fu">,</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;top_k&quot;</span><span class="fu">:</span> <span class="dv">3</span><span class="fu">,</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;limit&quot;</span><span class="fu">:</span> <span class="dv">0</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> bnqa.cli benchmark <span class="at">--config</span> bench.json <span class="op">&gt;</span> result.json</span></code></pre></div>
+<p>Command-line jobs run directly, without the web server's
+one-job-at-a-time lock. Do not run them at the same time as a training
+job in the web app on the same GPU.</p>
+<h2 id="14-where-results-are-stored">14. Where results are stored</h2>
+<p>Everything is saved in the workspace folder: <code>workspace/</code>
+inside the project for the web app, the application-data folder for the
+desktop app, or the folder named by <code>BNQA_HOME</code>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Folder</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>datasets/&lt;id&gt;/</code></td>
+<td><code>train.json</code>, <code>validation.json</code>,
+<code>test.json</code>, <code>manifest.json</code> (counts, groups,
+scripts, warnings, rejected rows)</td>
+</tr>
+<tr class="even">
+<td><code>indexes/&lt;id&gt;/</code></td>
+<td>Passages, index manifest, and embedding vectors for hybrid
+indexes</td>
+</tr>
+<tr class="odd">
+<td><code>runs/&lt;id&gt;/</code></td>
+<td><code>manifest.json</code> (settings, versions, losses, tokenizer
+profile, takeaways), <code>metrics.jsonl</code> (loss log),
+<code>progress.json</code>, <code>adapter/</code></td>
+</tr>
+<tr class="even">
+<td><code>jobs/&lt;id&gt;/</code></td>
+<td>Request, status, output log and result of each job</td>
+</tr>
+<tr class="odd">
+<td><code>reports/&lt;id&gt;/</code></td>
+<td><code>manifest.json</code> (all predictions),
+<code>summary.csv</code>, <code>report.html</code>,
+<code>takeaways.md</code></td>
+</tr>
+<tr class="even">
+<td><code>uploads/&lt;id&gt;/</code></td>
+<td>Original uploaded files</td>
+</tr>
+<tr class="odd">
+<td><code>model_paths.json</code></td>
+<td>Optional local model folders (Section 15.2)</td>
+</tr>
+<tr class="even">
+<td><code>chat_worker.log</code></td>
+<td>Log of the persistent inference worker</td>
+</tr>
+</tbody>
+</table>
+<p>Prediction files and logs contain your question text; handle them as
+private data. To start fresh, stop the app and delete the workspace
+folder.</p>
+<h2 id="15-configuration">15. Configuration</h2>
+<h3 id="151-environment-variables">15.1 Environment variables</h3>
+<p>To store variables permanently in the conda environment, use
+<code>conda env config vars set -n bnqa NAME=value</code> and
+re-activate.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BNQA_HOME</code></td>
+<td>Workspace folder. Set the same absolute path for web and desktop to
+share datasets, adapters and reports. Run only one backend per
+workspace.</td>
+</tr>
+<tr class="even">
+<td><code>BNQA_MODEL_PATHS</code></td>
+<td>Local model folders: a path to a JSON file or inline JSON (Section
+15.2).</td>
+</tr>
+<tr class="odd">
+<td><code>BNQA_PYTHON</code></td>
+<td>Python interpreter the desktop app uses to start the backend.
+Overrides conda discovery.</td>
+</tr>
+<tr class="even">
+<td><code>BNQA_CONDA_ENV</code></td>
+<td>Name of the conda environment used by the launch scripts and the
+desktop app (default <code>bnqa</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>BNQA_DEMO=1</code></td>
+<td>Start the desktop app in demo mode.</td>
+</tr>
+<tr class="even">
+<td><code>BNQA_URL</code></td>
+<td>Make the desktop app connect to an already running backend (loopback
+address only), for example through an SSH tunnel.</td>
+</tr>
+<tr class="odd">
+<td><code>BNQA_SCREENSHOT</code></td>
+<td>Desktop app saves a screenshot to this file after loading, then
+exits.</td>
+</tr>
+<tr class="even">
+<td><code>BNQA_GPUS</code></td>
+<td>GPUs the job queue may use, e.g. <code>0,1</code>; <code>none</code>
+forces CPU. Default: all GPUs reported by <code>nvidia-smi</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>HF_TOKEN</code></td>
+<td>Hugging Face access token for gated models (instead of
+<code>hf auth login</code>).</td>
+</tr>
+<tr class="even">
+<td><code>CUDA_VISIBLE_DEVICES</code></td>
+<td>Hides GPUs from the backend. The job queue sets it for each worker
+to the GPUs it assigned.</td>
+</tr>
+<tr class="odd">
+<td><code>HF_HUB_OFFLINE=1</code>,
+<code>TRANSFORMERS_OFFLINE=1</code></td>
+<td>Use only models already in the Hugging Face cache.</td>
+</tr>
+<tr class="even">
+<td><code>HF_HOME</code></td>
+<td>Location of the Hugging Face model cache.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="152-local-or-offline-model-folders">15.2 Local or offline model
+folders</h3>
+<p>To use models you have already downloaded, or to work without
+internet:</p>
+<ol type="1">
+<li>Download each model folder (for example with
+<code>hf download Qwen/Qwen3-0.6B --local-dir /models/Qwen3-0.6B</code>).</li>
+<li>Create <code>model_paths.json</code> in the workspace folder, or
+anywhere and point <code>BNQA_MODEL_PATHS</code> to it:</li>
+</ol>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;qwen3_06b&quot;</span><span class="fu">:</span> <span class="st">&quot;/models/Qwen3-0.6B&quot;</span><span class="fu">,</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;gemma3_1b&quot;</span><span class="fu">:</span> <span class="st">&quot;/models/gemma-3-1b-it&quot;</span><span class="fu">,</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;qwen25_15b&quot;</span><span class="fu">:</span> <span class="st">&quot;/models/Qwen2.5-1.5B-Instruct&quot;</span><span class="fu">,</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;qwen3_17b&quot;</span><span class="fu">:</span> <span class="st">&quot;/models/Qwen3-1.7B&quot;</span><span class="fu">,</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;qwen3_4b&quot;</span><span class="fu">:</span> <span class="st">&quot;/models/Qwen3-4B&quot;</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<ol start="3" type="1">
+<li>Restart the app. <code>doctor</code> lists the active folders, and
+the model grid labels those models "local weights".</li>
+</ol>
+<p>Models without an entry are still downloaded from Hugging Face.</p>
+<h2 id="16-troubleshooting">16. Troubleshooting</h2>
+<h3 id="161-common-problems">16.1 Common problems</h3>
+<p><strong>A job says "queued".</strong> Another job is using the GPU
+(or the CPU slot). It starts automatically when a slot is free; its
+position is shown in the Jobs panel. An idle loaded model is unloaded
+automatically to make room.</p>
+<p><strong>Llama or Gemma fails with 401/403.</strong> Accept the
+licence and log in (Section 3.8).</p>
+<p><strong>Mistral 7B runs out of memory.</strong> Choose 4-bit weights,
+or set GPUs per job to 2 on a multi-GPU machine.</p>
+<p><strong>The column mapping is wrong.</strong> Change it in the
+mapping table before importing, or pass <code>--question</code>,
+<code>--answer</code>, <code>--final</code> on the command line.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>No module named torch</code></td>
+<td>The <code>bnqa</code> environment is not active. Run
+<code>conda activate bnqa</code> (the prompt shows <code>(bnqa)</code>),
+or use <code>scripts/start_web.sh</code>.</td>
+</tr>
+<tr class="even">
+<td><code>conda: command not found</code> / <code>conda activate</code>
+fails</td>
+<td>Run <code>conda init bash</code> (or
+<code>conda init powershell</code>) once and open a new terminal. On
+Windows, use the Miniforge Prompt.</td>
+</tr>
+<tr class="odd">
+<td><code>No module named bnqa</code></td>
+<td>Run commands from the project folder.</td>
+</tr>
+<tr class="even">
+<td>Environment creation is slow or cannot solve</td>
+<td>Update conda (23.10+ uses libmamba), or use
+<code>mamba env create -f conda/environment-cuda.yml</code>.</td>
+</tr>
+<tr class="odd">
+<td>sentencepiece or torch fails to install on old Linux</td>
+<td>The pinned wheels need glibc 2.27 or newer (older systems such as
+CentOS 7 fail). Remove <code>sentencepiece</code> from the pip section
+of the environment file, add <code>sentencepiece</code> to its conda
+<code>dependencies</code> list (conda-forge builds support older
+systems), and recreate the environment; or use a newer OS.</td>
+</tr>
+<tr class="even">
+<td><code>pip check</code> reports a conflict</td>
+<td>Other packages were installed into <code>bnqa</code> by hand.
+Recreate it: <code>conda env remove -n bnqa</code>, then run the setup
+script.</td>
+</tr>
+<tr class="odd">
+<td><code>CUDA unavailable</code></td>
+<td>Check <code>doctor</code>, the NVIDIA driver and
+<code>CUDA_VISIBLE_DEVICES</code>; choose Device = CPU to continue on
+CPU.</td>
+</tr>
+<tr class="even">
+<td>CUDA out of memory</td>
+<td>Use 4-bit weights, batch size 1, a shorter sequence length, fewer
+output tokens or fewer passages, or a smaller model. Click <strong>Free
+model memory</strong> before training.</td>
+</tr>
+<tr class="odd">
+<td>Gemma: access error (401/403)</td>
+<td>Accept the licence and log in on the backend machine (Section
+3.8).</td>
+</tr>
+<tr class="even">
+<td>Gemma: "Non-finite validation loss"</td>
+<td>Gemma overflows easily in FP16, which GPUs without BF16 (such as T4
+and GTX-class cards) use. Train Gemma on a BF16-capable GPU or leave it
+out.</td>
+</tr>
+<tr class="odd">
+<td>4-bit option fails</td>
+<td>4-bit needs CUDA and bitsandbytes. Use native precision on CPU or on
+unsupported GPUs.</td>
+</tr>
+<tr class="even">
+<td>"No usable training samples"</td>
+<td>All rows exceed the sequence length. Increase it, or split very long
+solutions.</td>
+</tr>
+<tr class="odd">
+<td>"Need at least 3 independent source groups"</td>
+<td>Add more independent exams or sources. Do not invent source IDs to
+split one exam.</td>
+</tr>
+<tr class="even">
+<td>Fine-tuned cells greyed out</td>
+<td>No completed adapter for that model and the active dataset. Train it
+first.</td>
+</tr>
+<tr class="odd">
+<td>RAG cells greyed out</td>
+<td>Select or build an index for the active dataset.</td>
+</tr>
+<tr class="even">
+<td>RAG answers use unrelated examples</td>
+<td>Inspect retrieved passages, try the hybrid retriever, or change the
+number of passages.</td>
+</tr>
+<tr class="odd">
+<td>Answers cut off</td>
+<td>Raise output tokens and keep prompt plus output within the context
+limit.</td>
+</tr>
+<tr class="even">
+<td>First answer slow, later answers fast</td>
+<td>Expected: the first question loads the model and later ones reuse
+it.</td>
+</tr>
+<tr class="odd">
+<td>"A job is already running"</td>
+<td>Wait, or click <strong>Cancel</strong> in the Jobs panel.</td>
+</tr>
+<tr class="even">
+<td>Run marked "interrupted"</td>
+<td>The process ended early: out of memory, crash, or server restart.
+Check the job log and start a new run.</td>
+</tr>
+<tr class="odd">
+<td>Loss chart empty</td>
+<td>No steps logged yet, or no run selected.</td>
+</tr>
+<tr class="even">
+<td>Desktop window blank on Linux</td>
+<td>Start Electron with <code>--disable-gpu</code>
+(<code>npx electron . --disable-gpu</code>).</td>
+</tr>
+<tr class="odd">
+<td>Desktop: "Backend did not start"</td>
+<td>Create the <code>bnqa</code> environment, or set
+<code>BNQA_CONDA_ENV</code> to your environment's name, or
+<code>BNQA_PYTHON</code> to its Python (find it with
+<code>conda run -n bnqa python -c "import sys; print(sys.executable)"</code>).</td>
+</tr>
+<tr class="even">
+<td>Port already in use</td>
+<td>Start with <code>--port 8766</code> and open that port.</td>
+</tr>
+<tr class="odd">
+<td>Import fails for a large file</td>
+<td>The browser limit is 28 MB; use
+<code>python -m bnqa.cli prepare FILE</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="162-where-to-look">16.2 Where to look</h3>
+<ol type="1">
+<li>The <strong>Jobs</strong> log of the failed job (select it in
+<strong>Recent jobs</strong>).</li>
+<li><code>jobs/&lt;id&gt;/output.log</code> and <code>result.json</code>
+in the workspace.</li>
+<li><code>chat_worker.log</code> for single answers and
+comparisons.</li>
+<li><code>python -m bnqa.cli doctor</code> for the environment.</li>
+</ol>
+<h3 id="163-testing-the-installation-with-small-test-models">16.3
+Testing the installation with small test models</h3>
+<p><code>tests/build_tiny_models.py</code> builds tiny random-weight
+models with the same architectures, a real Qwen vocabulary and the
+official chat templates, for testing the machinery without downloading
+the real models. It needs internet access to GitHub once:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate bnqa</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tests/build_tiny_models.py /tmp/tiny</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="va">BNQA_TEST_MODEL_PATHS</span><span class="op">=</span>/tmp/tiny/model_paths.json <span class="ex">python</span> <span class="at">-m</span> unittest tests.test_models <span class="at">-v</span></span></code></pre></div>
+<p>These models produce meaningless text by design. Never use them for
+quality conclusions.</p>
+<h2 id="17-limitations">17. Limitations</h2>
+<ul>
+<li>Text only: images, diagrams and handwriting are not read.</li>
+<li>Automatic checks cover final values (numbers, fractions, units,
+sets, simple algebra), arithmetic steps and consistency with the
+question's equation. Proofs, verbal explanations, geometry and
+multi-variable reasoning are not verified; the report says so.</li>
+<li>Confidence intervals reflect which questions are in the test set.
+Split-to-split variation needs repeated imports with other seeds and
+<strong>Combine reports</strong>; training-seed variation needs repeated
+training.</li>
+<li>A single job can span several GPUs by splitting layers (pipeline
+style); there is no data-parallel training across GPUs. Several jobs run
+in parallel, one per GPU.</li>
+<li>A worker stuck inside one very long GPU operation may have to be
+stopped forcibly after a minute; the run is then marked
+<code>interrupted</code> rather than <code>cancelled</code>, but it can
+still be resumed from its last checkpoint.</li>
+<li>The server is for a single local user. Keep it on the loopback
+address and use SSH for remote access.</li>
+</ul>
+<h2 id="18-verification-status">18. Verification status</h2>
+<p>Version 1.2 was executed end to end on CPU with PyTorch 2.8.0,
+Transformers 4.56.2, PEFT 0.17.1 and Accelerate 1.10.1, using small test
+models built from the real Qwen3, Qwen2, Gemma 3, Llama, Phi-3 and
+Mistral model classes, vocabularies and chat templates (Section 16.3).
+Training (including cancel and resume in a separate worker process),
+LoRA on Phi's fused layers, adapter reload, streaming, all four modes,
+the 32-combination benchmark with sampling, intervals and resume, the
+job queue, column detection on several file layouts, the web interface
+in Chromium and the exported report were exercised. 56 automated tests
+pass. Raw modes with a loaded adapter were confirmed to be numerically
+identical to the base model.</p>
+<p>For this conda edition, the environment files were checked for valid
+structure, and every pinned PyPI package was confirmed to have a Python
+3.11 wheel for Linux, Windows and macOS. The setup and launch scripts
+were executed against a stand-in <code>conda</code> command, and the
+desktop app's discovery of the <code>bnqa</code> environment was tested
+with a real desktop launch. Creating the environments with real conda
+has not yet been done; it is the first step of the acceptance
+checklist.</p>
+<p>Not yet verified: the real model checkpoints (including the gated
+Llama download), GPU, multi-GPU and 4-bit execution, hybrid retrieval,
+Windows and macOS, desktop installers, and the cloud notebook on a real
+cloud GPU. <code>docs/VALIDATION.md</code> in the package lists the
+details and an acceptance checklist.</p>
+<h2 id="19-glossary">19. Glossary</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adapter</td>
+<td>The small set of LoRA weights produced by training, applied on top
+of the unchanged base model.</td>
+</tr>
+<tr class="even">
+<td>BM25</td>
+<td>A keyword-based ranking method for search.</td>
+</tr>
+<tr class="odd">
+<td>Chat template</td>
+<td>The model-specific text format that wraps user and assistant
+messages.</td>
+</tr>
+<tr class="even">
+<td>Epoch</td>
+<td>One full pass over the training set.</td>
+</tr>
+<tr class="odd">
+<td>Greedy decoding</td>
+<td>Always choosing the most likely next token; gives repeatable
+output.</td>
+</tr>
+<tr class="even">
+<td>Held-out / test split</td>
+<td>Questions never used for training or retrieval, used only for
+evaluation.</td>
+</tr>
+<tr class="odd">
+<td>LoRA</td>
+<td>Low-Rank Adaptation: fine-tuning a small number of added parameters
+instead of the whole model.</td>
+</tr>
+<tr class="even">
+<td>QLoRA</td>
+<td>LoRA on a model loaded in 4-bit precision to save memory.</td>
+</tr>
+<tr class="odd">
+<td>RAG</td>
+<td>Retrieval-augmented generation: adding retrieved reference passages
+to the prompt.</td>
+</tr>
+<tr class="even">
+<td>Token</td>
+<td>The unit of text a model reads and writes; one word can be several
+tokens, especially in Bangla.</td>
+</tr>
+<tr class="odd">
+<td>Validation loss</td>
+<td>How well the model predicts answers in the validation split; lower
+is better.</td>
+</tr>
+<tr class="even">
+<td>Workspace</td>
+<td>The folder where the app stores datasets, indexes, runs, jobs and
+reports.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Bootstrap confidence interval</strong>: a range computed by
+resampling the test questions many times; a 95% interval shows how much
+a score could move with a different set of questions of the same
+kind.</li>
+<li><strong>Sign test</strong>: counts questions where one system is
+better or worse than another (ties ignored) and gives the probability of
+a split at least that uneven by chance.</li>
+<li><strong>Pass@k / majority vote (self-consistency)</strong>: with k
+sampled answers per question, pass@k counts a question as solved if any
+answer is correct; majority vote uses the most common final answer.</li>
+<li><strong>Checkpoint</strong>: saved training state (adapter weights,
+optimizer and scheduler state, step counter) from which training can
+resume.</li>
+<li><strong>KaTeX / MathML</strong>: KaTeX converts LaTeX formulas into
+MathML, the web standard for mathematics that browsers display natively.
+It is bundled, so formulas work offline.</li>
+<li><strong>Job queue / GPU slot</strong>: each GPU is one slot; jobs
+wait until enough slots are free.</li>
+</ul></main></div></body></html>
